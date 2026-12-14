@@ -2,72 +2,84 @@
 
 Run on 14 December 2026. Method and scripts are described in [README.md](README.md).
 
+## In short
+
+1. **Finding the questions works.** 115,542 distinct needs from search
+   suggestions alone, in 254 fill-in-the-blank patterns, backed by Reddit, Stack
+   Exchange, Hacker News and 46,000 real chatbot prompts.
+2. **Finding a question nobody has answered did not.** Nineteen needs were
+   checked properly for existing tools. All nineteen already had several,
+   including needs that are only months old.
+3. **What is left is being better, not being first.** The clearest opening the
+   evidence shows is accuracy: competing calculators give different answers to
+   the same factual question, and most of them are out of date.
+
+## What changed since the first version of this file
+
+The first version named three things to build first, on the grounds that a
+search had found no dedicated tool for them. That was wrong. The search I used
+favours well-known sites and did not show the small specialised ones. Checked
+again on a real results page and with a deeper search, each of the three had
+between five and eight dedicated tools. The shortlist is withdrawn and
+replaced by the sections "Who already answers them" and "Where an opening
+still exists" below. The demand findings are unchanged.
+
 ## What was collected
 
 | Source | Collected | Kept after filtering |
 | --- | --- | --- |
-| Search autocomplete (Google, Bing, DuckDuckGo; US English) | 267 seed patterns, 18,011 requests, 133,016 unique suggestions | 107,627 suggestions = **86,136 distinct needs** in 254 patterns |
+| Search autocomplete (Google, Bing, DuckDuckGo; US English), two levels deep on the 32 strongest patterns | 267 seed patterns, 24,446 requests, 183,497 unique suggestions | 153,155 suggestions = **115,542 distinct needs** in 254 patterns |
 | Real AI chat logs (WildChat) | 744,149 conversations | 46,224 genuine opening prompts from 25,102 people, Nov 2023 to Jul 2025 |
 | Reddit, 15 subreddits, up to 60 days | about 25,800 posts | 1,448 posts asking for a tool or a method |
 | Stack Exchange, 4 sites | 97,747 questions | 14,866 with 1,000+ views and no accepted answer |
 | Hacker News, Ask HN, 3 years | 5,583 threads | 1,098 asking for a tool or a method (top 300 listed) |
 
-Then 36 web searches to see what already ranks for the most promising
-candidates. That step is thin on purpose (one search each), so read every
-competition statement below as "what one search on that day showed".
+## What people ask
 
-## What the data says
-
-### 1. People ask in fill-in-the-blank patterns
+### 1. They ask in fill-in-the-blank patterns
 
 The useful unit is not a keyword, it is a sentence with a gap. Of the 254
-patterns mined, 204 have 100 or more different endings. A pattern with
-hundreds of endings is one tool with hundreds of landing pages.
+patterns mined, 206 have 100 or more different endings.
 
 | Pattern | Endings | On 2+ engines | Examples |
 | --- | ---: | ---: | --- |
-| how much should i charge for ___ | 361 | 136 | cleaning a house, dog sitting, pressure washing, cake pops, laser engraving, my 3d prints, headshots, tutoring, dtf shirts, ugc content |
-| do i qualify for ___ / am i eligible for ___ | 605 / 603 | 237 / 213 | unemployment if i was fired, snap, medicaid in texas, chapter 7, italian citizenship, cobra if i quit my job, expungement |
-| how to dispute ___ / how to appeal ___ | 571 / 579 | 217 / 205 | medical bills, ez pass violation, move out charges, property tax assessment, health insurance denial, parking ticket |
-| sample letter for ___ | 577 | 214 | tenant proof of residency, jury duty excuse, traveling with one parent, unpaid salary from employer, work accommodation |
-| is it cheaper to ___ | 553 | 71 | drive or fly, uber or rent a car, wrap or paint a car, heat with propane or oil, make your own bread |
-| how to keep track of ___ / app to track ___ | 489 / 450 | 185 / 149 | books i own, job applications, mileage for doordash, grades for homeschooling, rent payments, orders for small business |
-| how to compare two ___ | 532 | 219 | pdf files, excel sheets, json files, job offers, health insurance plans |
-| spreadsheet for ___ | 314 | 142 | resellers, ebay sellers, wedding guest list, rental income and expenses, divorce assets, paying off debt |
-| how to budget for ___ | 212 | 106 | maternity leave, a baby, a wedding, first apartment, irregular expenses, disney world |
-| how to find out who ___ | 489 | 146 | owns a property, towed my car, has a lien on a vehicle, is garnishing my wages |
-| excel formula to ___ | 595 | 225 | separate first and last name, keep a running balance, count cells with text |
-| ___ to csv / ___ to excel | 130 / 143 | n/a | bank statement pdf, vcf, qif, qfx, ics, kml, gpx, spotify playlist |
-| ___ no sign up / ___ without signing up | 341 / 250 | n/a | qr code generator, edit pdf, ai image generator, convert pdf to word, quiz maker |
+| is there a way to ___ | 1,193 | 213 | delete all emails in gmail, unsubscribe from all emails, hide orders on amazon, expedite a real id |
+| is it cheaper to ___ | 1,179 | 105 | drive or fly, uber or rent a car, build a pc or buy a prebuilt, heat with propane or oil |
+| how to dispute ___ / how to appeal ___ | 1,152 / 1,060 | 345 / 247 | medical bills, ez pass violation, move out charges, property tax assessment, health insurance denial |
+| checklist for ___ | 1,073 | 285 | changing name after marriage, what to do when a parent dies, real id, moving out of state |
+| how to compare two ___ | 1,072 | 367 | lists of names in excel, pdf files side by side, job offers, health insurance plans |
+| app to track ___ / how to keep track of ___ | 956 / 814 | 175 / 218 | job applications, mileage for tax purposes, sales at a craft show, grades for homeschooling |
+| do i qualify for ___ / am i eligible for ___ | 921 / 920 | 292 / 268 | unemployment if i was fired, cobra if i quit my job, medicaid if i am unemployed, chapter 7 |
+| how to find out who ___ | 855 | 209 | has a lien on a vehicle, towed my car, name is on a deed, is garnishing my wages |
+| how much do i need to ___ | 840 | 170 | retire at 55, afford a 300k house, make to file taxes, put down on a house |
+| sample letter for ___ | 826 | 231 | tenant proof of residency, jury duty excuse, traveling with one parent, selling a car with a lien |
+| how much should i charge for ___ | 724 | 147 | cleaning a house, detailing a car, my 3d prints, cake pops, in home daycare, mileage per mile |
+| website to check ___ | 686 | 198 | if a business name is taken, if my pc can run a game, neighborhood safety |
+| spreadsheet for ___ | 512 | 181 | resellers, rental income and expenses, divorce assets, golf scramble as a team of 4 |
+| how to budget for ___ | 388 | 122 | maternity leave, a baby, moving out of parents house, irregular expenses |
 
-("On 2+ engines" is not available for patterns that end with the fixed words,
-because only Google can complete the start of a query.) All 254 are in
-`data/families.csv`.
+All 254 are in `data/families.csv`. 4,124 suggestions are nine words or longer
+and confirmed by two engines: these are the long, specific questions, for
+example "how to find out who called me on no caller id", "can i afford to
+live on my own calculator", "how to keep track of your kids on a cruise".
 
 ### 2. The same question repeats with different numbers
 
-112 queries appear with three or more different numbers in them. Each is a
-calculator that answers a whole set of searches from one page.
+181 queries appear with three or more different numbers in them
+(`data/templates.csv`). Each is one calculator answering many searches.
 
 | Query shape | Different values seen |
 | --- | ---: |
-| can i afford a # house on # salary | 15 |
-| how much do i need to retire at # | 11 |
+| can i afford a # house on # salary | 42 |
+| how much do i need to retire at # | 15 |
+| how much should i charge for # chocolate covered strawberries | 13 |
+| how much should i charge for # cake pops | 11 |
 | how long will it take to lose # pounds | 11 |
-| how long will it take to cook / thaw a # lb turkey | 9 each |
-| how much should i make to afford # rent | 8 |
-| what size wire do i need with a # amp breaker | 5 |
-| how much should i feed a # month old kitten | 4 |
-
-These particular ones are crowded with existing calculators, but the method
-finds them mechanically: see `data/templates.csv`.
+| how much do i need to make to afford # rent | 9 |
 
 ### 3. Search and communities agree on a few themes
 
-A need that shows up independently in two sources is far more trustworthy than
-one that shows up loudly in one.
-
-- **Pricing your own work.** 361 "how much should I charge for" searches, plus
+- **Pricing your own work.** 724 "how much should I charge for" searches, plus
   r/smallbusiness threads on pushback over prices (92 and 90 comments), "what do
   you use for quotes and invoices?" (89), and r/Bookkeeping "How do you price
   your jobs?".
@@ -84,36 +96,7 @@ one that shows up loudly in one.
 - **Spreadsheet formulas.** 595 "excel formula to" searches, steady threads on
   r/excel and r/googlesheets, and people asking chatbots for formulas.
 
-### 4. Nearly every obvious calculator exists, and tiny sites rank for them
-
-This is the most important thing the competition checks turned up. In result
-after result there were single-purpose tools on free hosting: an HDHP-vs-PPO
-calculator on `pages.dev`, a QFX converter on `pages.dev`, late-fee and
-recipe-cost calculators on `github.io`. Building a small tool now costs almost
-nothing, so other people are running this same play.
-
-Two consequences:
-
-- It works. A page with no brand and no budget reaches the first page for a
-  specific question. That is the opening for the hub.
-- A calculator alone is not an advantage. What is hard to copy is a rule table
-  someone keeps current (50 states), doing the whole job (the finished letter,
-  the converted file), privacy ("your file never leaves your browser"), and
-  breadth from one engine (300 pages, not 1).
-
-### 5. People pay for spreadsheets and kits
-
-Where a spreadsheet is on sale, there is a job people will pay to have done.
-
-| Job | What is sold today |
-| --- | --- |
-| Pricing baked goods | Etsy and Payhip spreadsheets, about $4 to $30; an iOS app at $59.99 |
-| Tracking reseller inventory and profit | Etsy spreadsheets, a few dollars each |
-| Dividing assets in a divorce | Etsy spreadsheets, about $2 to $72 |
-| Changing your name after marriage | Form-filling kits, $35 to $219 |
-| Appealing a property tax assessment | $49 per property |
-
-### 6. What people ask AI
+### 4. What people ask AI
 
 Published research first. OpenAI's study of 1.5 million ChatGPT conversations
 (September 2025) found about three quarters are practical guidance, seeking
@@ -147,127 +130,163 @@ a set topic; a compound growth rate from five yearly figures; turning a
 picture into an outline for cutting; a price comparison of AI model providers.
 The sample leans heavily towards programmers, so treat it as colour.
 
-What people ask Google *about* AI is its own gap list. "can chatgpt ___" has
+What people ask Google *about* AI is its own list. "can chatgpt ___" has
 529 endings: open links, open zip files, listen to audio, watch videos, remove
 watermarks, send emails, make PowerPoints, add events to a calendar. "is there
 an ai that ___" has 149: summarizes YouTube videos, transcribes audio, applies
-to jobs for me, remembers conversations, is private, works offline. Each is
-something people expected the chat box to do and found it did not.
+to jobs for me, remembers conversations, is private, works offline.
 
-### 7. Two things worth knowing from the community data
+### 5. Two things worth knowing from the community data
 
 - **"Is this a scam?"** On the personal-finance Stack Exchange, fifteen of the
   top fifty unresolved questions (by views per year) are someone describing a
-  message or an offer and asking that. Large security brands have checkers, so it is not a
-  gap, but it is one of the clearest recurring needs in the whole run.
+  message or an offer and asking that. Large security brands have checkers.
 - **A tiny tool can own a question.** "How can I find out when I subscribed to
   a YouTube channel?" has 704,000 views on Stack Exchange with no accepted
   answer. Today several of the guides that answer it point to the same small
-  third-party site. That is the position to aim for: the tool the articles and the
-  assistants link to.
+  third-party site.
 
-## Shortlist
+## Who already answers them
 
-Ranked by how soon each could be live and learning. "Gap" means my search
-found no dedicated tool; it does not mean none exists.
+Nineteen needs were checked with a deeper web search or on a real results
+page. Every one had dedicated tools. The full list with site names is in
+`data/competition_checks.csv`.
 
-### Build first: small, and a gap showed up
+| Need | Dedicated tools and pages found |
+| --- | --- |
+| Budget for maternity leave | 8 calculators |
+| What to charge for laser engraving | 7, three of them sites devoted to pricing for makers |
+| What to charge for cake pops | 5, led by a site devoted to bakery pricing |
+| Uber or rental car | 6 calculators |
+| Reseller profit tracker | 7 free apps and templates |
+| Unemployment after being fired or quitting | 8 fifty-state guides, 2 of them with a quiz |
+| Landlord's rent letter for food stamps | 8 templates and fill-in generators |
+| Print text messages for court | 6 commercial products |
+| Homeschool gradebook | 4 |
+| Order tracking for home bakers | 6 products, most of them paid |
+| Trump account calculator (accounts new in 2026) | 2, plus guides from four large financial brands |
+| Student-loan RAP calculator (plan opened 1 July 2026) | 6, plus the government's own |
+| Track raffle tickets sold | 5 |
+| Who towed my car | 3 directories built for the question |
+| Alert when a college class opens up | 6 |
+| Compare grocery prices | 6 |
+| Replace Microsoft Publisher (retired October 2026) | A site devoted to it, plus six guides |
+| Dispute an E-ZPass violation | 4, one a site devoted to toll disputes |
+| Paid family leave benefit by state | 6 calculators and guides |
 
-**1. Parental-leave budget calculator.**
-"how to budget for maternity leave" is suggested by all three engines, beside
-"a baby", "a newborn", "daycare" and "can i afford a baby calculator". The
-search returned only articles from banks and parenting sites, no calculator.
-First version: weeks of leave, what is paid and at what rate, monthly costs,
-then the gap and how much to save each month until the due date. Later:
-state paid-leave benefit estimates, which is the part nobody else will bother
-to keep current. Visitors are about to spend heavily, which advertisers pay for.
+Four things stand out.
 
-**2. "Is it cheaper to ___?" calculators, starting with Uber against a rental car.**
-553 endings. For Uber or rental car the search found articles and an old
-own-a-car-or-Uber calculator, nothing that takes your trip and answers. Each
-one is a few inputs and a verdict, so ten can ship in a week from one
-comparison component: drive or fly, make or buy, propane or oil, wrap or
-paint. Avoid rent-or-buy and lease-or-buy, where banks already rank.
+- **The competition is sites built for one topic.** Their addresses say what
+  they are: bakery pricing, toll disputes, towed cars, one student-loan plan,
+  one retired Microsoft product. A hub of unrelated small apps is not what
+  shows up.
+- **Behind them are calculator farms**: sites with hundreds of generated
+  calculators that cover nearly every query in this data.
+- **They are fast.** A loan plan that opened in July had six calculators by
+  December. A product retired in October already had a site built around it.
+- **They are often wrong or stale.** This is the opening, and it is covered in
+  the next section.
 
-**3. "What should I charge?" for makers and odd jobs.**
-The head of this pattern is taken: house cleaning, dog sitting and pressure
-washing return Jobber, Housecall Pro, Care.com and a zip-code rate tool. The
-tail is not. Laser engraving returned equipment sellers' blog posts, a forum
-thread and two bare-bones calculators; baked goods returned one free
-calculator from a software vendor, then paid spreadsheets and a $59.99 app. One
-cost-plus engine (materials, time, overhead, fees, margin) with presets per
-product covers cake pops, stickers, resin art, DTF shirts, 3D prints, gift
-wrapping, embroidery. It also leads somewhere: the same person next needs a
-quote ("quote template for ___", 50 endings), a contract (167), and a way to
-track orders.
+Two conclusions follow. Small new sites do reach the results for specific
+questions, so the idea that specific questions are easier to market holds up.
+And "nobody has built this yet" is not available as a reason to build: other
+people are mining the same signals with the same tools.
 
-### Build next: a real product, clearer money
+## Where an opening still exists
 
-**4. Profit tracker for resellers and makers.**
-Search for a free reseller spreadsheet and the results are paid Etsy listings
-and what looks like a spam page on a university museum's web address. Reddit has the same request
-in plain words: "a super simple app to track income vs expenses for multiple
-projects". Several new phone apps exist; I did not survey the subscription
-tools. This one needs saved data and sign-in. The hub already has a database
-layer but no sign-in, so that comes first. It is the natural paid tier above
-the free calculators in item 3.
+In order of how well the evidence supports each. The reasoning is mine; the
+facts under each are from the run.
 
-**5. Private converters for personal data files.**
-QFX, QIF, VCF, ICS, KML and GPX to CSV or Excel. Page one is a mix of
-software-download portals, paid desktop utilities and sites that take an
-upload. Browser-only converters are starting to appear, so this window is
-closing. Each is a few hours of work and costs nothing to host. Earnings are
-thin; build them for traffic and links, not income.
+### 1. Being right where the others are sloppy
 
-### Later: strong demand, but wrong answers hurt people
+Paid family leave pays a weekly amount capped at a figure each state resets
+every year. For 2026 the competing calculators disagree on that cap in at
+least six states. For Oregon the search found pages giving $1,692, $1,636 and
+$1,523. Oregon's own notice confirms $1,692.16 from 28 June 2026, up from
+$1,636.56, so $1,636 is last year's figure and $1,523 is older still. For
+Colorado the pages give $1,448, $1,381 and $1,100; the current cap is
+$1,448.02 from 1 July 2026, up from $1,381.45.
 
-**6. Dispute and appeal letters.** About 1,150 endings across the two
-patterns. People already pay ($49 per property-tax appeal), and nonprofits
-offer free insurance-appeal generators. Needs rules per state or per insurer.
+The same pattern showed up elsewhere: student-loan calculators that contradict
+each other on which older loans qualify for the new plan, fifty-state
+unemployment guides whose details do not match, and a maternity-leave
+calculator whose own worked example does not add up.
 
-**7. Eligibility checkers.** About 1,200 endings. For "unemployment if I was
-fired or quit" and for expungement across states, the search found articles
-and single-state or law-firm tools but no general checker. Valuable, and every
-rule has to be sourced and kept current.
+These tools are generated once and left. Any answer that depends on a number
+or rule that changes every year goes stale on them. A tool that shows the
+current figure, the date it took effect and a link to the official notice is
+better in a way a visitor can check, and that a journalist, a forum answer or
+an AI assistant has a reason to cite.
 
-**8. Letters where spam ranks.** A landlord's rent-verification letter for a
-food-stamp application returned junk PDFs on unrelated domains. Trivial to
-build properly. Little money in it; real goodwill.
+Needs in this data that depend on such a figure: paid leave by state,
+unemployment benefit by state, income limits for food stamps and Medicaid,
+"how much should I charge for mileage" (the tax-office rate), retirement
+withdrawal and contribution limits, deadlines for disputing tolls and tickets
+by state.
 
-### Strong demand, not yet checked
+### 2. One topic, done completely
 
-Tracking books owned, a car maintenance log, a subscription list, job
-applications. Each appeared in three or four patterns and on Reddit. Known
-apps exist for all four, so check before building.
+Because what ranks is a site about one thing, the unit to build is a topic,
+not an app: every variation of one pattern, on pages that link to each other.
+`data/families.csv` is the menu. Pick by which topic you can keep accurate,
+not by which looks emptiest.
 
-### Crowded: skip
+### 3. Jobs people already pay for
 
-Rent split by income, job-offer comparison, invoice late-fee calculators,
-recipe cost, HDHP against PPO, bank-statement PDF to Excel, Spotify playlist
-to CSV, blood-test trackers, state-residency day counters, child travel
-consent letters, after-death checklists, name-change kits. Each returned
-several established or specialised tools.
+Crowded, but the money is real, and a newcomer can win on price or on doing
+the whole job.
+
+| Job | What is sold today |
+| --- | --- |
+| Changing your name after marriage | Form-filling kits, $35 to $219 |
+| Appealing a property tax assessment | $49 per property |
+| Managing custom orders for a home bakery | From about $10 a month; one product $149 for the first year |
+| Pricing baked goods | Spreadsheets at $4 to $30; an iOS app at $59.99 |
+| Dividing assets in a divorce | Spreadsheets at $2 to $72 |
+| Printing text messages for court | Six commercial products |
+| Converting bank statements to spreadsheets | Many dedicated services |
+
+### 4. Signals nobody else has
+
+Everything in this run comes from public data that every competitor can also
+mine. A search box on the hub that logs what visitors look for and do not find
+is private data. So is anything you know from your own work.
+
+### Not an opening: racing to new needs
+
+I expected new laws and retired products to be the gap. They are covered
+within months. The pipeline's "new since last run" flag is still worth having,
+but the head start it buys is weeks.
 
 ## What I would do
 
-1. Take items 1 to 3 and look up monthly volume for their main queries in a
-   keyword tool. That is the one number this run could not produce.
-2. Build the best of them as a page in the hub, titled with the query itself.
-3. Add a search box to the hub and log what people type. Within weeks that log
-   is a better source than anything here.
-4. Re-run the miner in a month. The second run marks queries that did not
-   exist in this one.
+More desk research will not settle this. A small real test will.
 
-To go deeper on any pattern first:
+1. Take one topic where accuracy is checkable. My pick is paid family leave,
+   because the errors on competing sites are verified and each state publishes
+   its figures. One page per state with the current cap, the formula, the
+   effective date and the link to the state's notice, and a leave budget
+   calculator on top.
+2. Put it on the hub, register the site with Google Search Console, and watch
+   impressions for four weeks.
+3. If the pages get impressions, the approach works and the next topic comes
+   from `data/families.csv`. If they do not, the lesson cost two weeks.
+4. Add the search box and its log either way.
 
-```bash
-python3 research/mine_autocomplete.py --seed "how much should i charge for" --depth 2
-```
+What this plan does not know: how many people search these queries each
+month, and whether being accurate is rewarded quickly enough to matter. The
+test answers both.
 
 ## Limits of this run
 
 - No search volumes, only evidence that a query is common enough to be suggested.
-- One search per competition check, read through a search tool's summary.
+- Nineteen competition checks, done by hand. The automated checker
+  (`check_serp.py`) is written and its parsing was tested on live pages, but
+  DuckDuckGo refused every request from the cloud server during the run, so it
+  has not been run at scale.
+- The stale figures on competing sites come from a search summary of those
+  pages. I confirmed the correct Oregon and Colorado figures against state and
+  insurer notices, but did not open each competing page.
 - US English only.
 - The Reddit archive timed out on five busy subreddits, which were covered for
   39 to 57 days instead of 60, and on r/personalfinance after 6.
@@ -289,22 +308,29 @@ Data:
 [Arctic Shift Reddit archive](https://arctic-shift.photon-reddit.com) ·
 [Hacker News Search API](https://hn.algolia.com/api)
 
-Competition examples mentioned:
-[Jobber house cleaning calculator](https://getjobber.com/free-tools/house-cleaning-cost-calculator/) ·
-[Time To Pet rate calculator](https://www.timetopet.com/dog-sitting-rate-calculator) ·
-[Craftybase cake pricing calculator](https://craftybase.com/cake-pricing-calculator) ·
-[xTool laser engraving price calculator](https://www.xtool.com/blogs/business-ideas/free-laser-engraving-price-calculator) ·
-[Money, Uber vs rental car](https://money.com/uber-rental-cars-which-cheaper/) ·
-[Discover, budgeting for maternity leave](https://discover.com/online-banking/banking-topics/budgeting-for-maternity-leave) ·
+Paid leave figures:
+[Oregon Employment Department, minimum and maximum weekly benefit amounts, 29 May 2026](https://www.oregon.gov/employ/NewsAndMedia/Press%20Releases%20Archives/05.29.26%20Minimum%20Maximum%20Weekly%20Benefit%20Amounts.pdf) ·
+[Littler, mid-year paid family and medical leave update, June 2026](https://www.littler.com/news-analysis/asap/mid-year-paid-family-medical-leave-update-june-2026) ·
+[Guardian, Colorado, Oregon and Maine wage updates](https://www.guardianlife.com/absence-management/blog/co-or-me-updates-to-saww)
+
+Competing tools named above (all 19 checks, with every site, are in `data/competition_checks.csv`):
+[BakeProfit](https://bakeprofit.com) ·
+[MakerGauge](https://makergauge.com/guides/laser-engraving-pricing-calculator) ·
+[Tera Calculators, Uber vs rental car](https://www.teracalculators.com/calculators/uber-rental/) ·
+[Student Loan Planner RAP calculator](https://www.studentloanplanner.com/repayment-assistance-plan-rap-calculator/) ·
+[Federal Student Aid repayment plans](https://studentaid.gov/manage-loans/repayment/plans) ·
+[Trump Account Tools](https://trumpaccounttools.com/trump-account-calculator/) ·
+[Publisher Rescue](https://publisherrescue.com/en/microsoft-publisher-alternatives) ·
+[Dispute My Toll](https://disputemytoll.com/guide/dispute-ezpass) ·
+[Towed Car by City](https://towedcarbycity.com/) ·
+[Paid Leave Calc](https://paidleavecalc.com/) ·
 [AppealDesk](https://www.appealdesk.com/) ·
-[Triage Health Appeals Navigator](https://triagecancer.org/appeals-navigator) ·
 [NewlyNamed](https://newlynamed.com/products/name-change-after-marriage) ·
-[Exportify](https://www.GitHub.com/watsonbox/exportify)
+[Bakesy](https://foodbusinessapps.com/sites/site/bakesy)
 
 Community threads quoted:
 [quotes and invoices](https://www.reddit.com/r/smallbusiness/comments/1y84k1s/) ·
 [outgrowing Excel](https://www.reddit.com/r/smallbusiness/comments/1yebn2e/) ·
 [chasing late payments](https://www.reddit.com/r/smallbusiness/comments/1ycuu1y/) ·
-[income vs expenses for multiple projects](https://www.reddit.com/r/AppIdeas/comments/1xmax7d/) ·
 [clients who don't pay on time](https://news.ycombinator.com/item?id=47638685) ·
 [when did I subscribe to a YouTube channel](https://webapps.stackexchange.com/q/59994)
