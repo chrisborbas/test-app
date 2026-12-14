@@ -1,0 +1,19 @@
+job,prompts,share_of_prompts_pct,distinct_users,share_of_users_pct
+"unclassified (fragments, pasted text, mixed language)",15447,33.4,10761,42.9
+code and technical,5810,12.6,3702,14.7
+factual question,5159,11.2,3759,15.0
+other writing and generation,3232,7.0,2046,8.2
+marketing and social copy,2220,4.8,1670,6.7
+names and idea lists,2194,4.7,1876,7.5
+fiction and role-play,2022,4.4,1309,5.2
+how-to and advice,1762,3.8,1471,5.9
+"letters, emails, documents",1638,3.5,1303,5.2
+fix or rewrite my text,1501,3.2,956,3.8
+translate,1319,2.9,1130,4.5
+image prompts,1136,2.5,958,3.8
+homework and quizzes,695,1.5,557,2.2
+greeting only,676,1.5,591,2.4
+summarise or explain a text,529,1.1,476,1.9
+plans and schedules,319,0.7,281,1.1
+write my reply,311,0.7,278,1.1
+spreadsheet formulas,254,0.5,209,0.8

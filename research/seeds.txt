@@ -1,0 +1,311 @@
+# Seed patterns for mine_autocomplete.py
+#
+# One pattern per line. Lines starting with "#" are comments; a line of the
+# form "[group]" starts a new group (the group name is carried into the output
+# so results can be sliced by intent).
+#
+# Three pattern forms:
+#   plain prefix      is there an app that
+#                     -> queried bare, then with " a" .. " z" appended
+#                        ("alphabet soup"), which is how you get past the
+#                        10-15 suggestions an engine shows for one prefix.
+#   wildcard          how much * do i need calculator
+#                     -> sent as-is; Google fills in the "*". Queried once.
+#   suffix (leading ^) ^ calculator for
+#                     -> the text is treated as the END of the query and the
+#                        engine is asked to complete the START ("a calculator
+#                        for", "b calculator for", ...). Google only.
+#
+# Add your own niche by appending a group, e.g.
+#   [dog-owners]
+#   how much should i feed my dog
+#   ^ for dog owners
+
+[tool-seeking]
+is there an app that
+is there an app to
+is there an app for
+is there an app where
+is there a website that
+is there a website to
+is there a website where
+is there a tool to
+is there a tool that
+is there a program that
+is there a way to
+is there a free way to
+is there an easy way to
+is there software that
+is there an ai that
+is there an ai tool that
+is there a chrome extension that
+is there a calculator for
+is there a template for
+is there a site that
+app that lets you
+app that tells you
+app that helps you
+app that tracks
+app to help me
+app to keep track of
+app to track
+website that lets you
+website that tells you
+website to check
+website to compare
+website to find
+what app can i use to
+what website can i use to
+what is the best app to
+what is the best way to keep track of
+how can i keep track of
+free tool to
+online tool to
+simple app to
+
+[ai-tasks]
+can chatgpt
+can ai
+ai that can
+ai tool to
+ai to help me
+ai that helps you
+chatgpt prompt for
+chatgpt prompt to
+how to use chatgpt to
+how to use ai to
+ask ai to
+ai for
+
+[calculate]
+how do i calculate
+how to calculate
+how to figure out how much
+how to figure out
+how much do i need to
+how much should i
+how much should i charge for
+how much does it cost to
+how many do i need
+how long will it take to
+how long does it take to
+what size do i need
+what percentage of
+calculator for
+calculator to
+formula for
+formula to calculate
+estimate cost of
+how much * do i need calculator
+how many * do i need calculator
+how much * should i * calculator
+how long * calculator
+^ calculator for
+^ cost calculator
+^ savings calculator
+^ payment calculator
+^ time calculator
+^ size calculator
+^ estimator
+
+[decide]
+should i
+is it worth
+is it better to
+is it cheaper to
+can i afford
+am i eligible for
+do i qualify for
+do i need a
+do i have to
+when should i
+what happens if i
+which is better for
+how do i choose
+how to decide
+how to know if
+how to tell if
+how can i tell if
+what should i
+
+[convert-transform]
+how to convert
+convert
+how to turn a
+how to extract
+how to merge
+how to split
+how to combine
+how to compress
+how to resize
+how to remove
+how to export
+how to import
+how to transfer
+how to bulk
+how to batch
+how to automatically
+how to automate
+how to schedule
+how to sync
+how to compare two
+how to convert * without
+how to * without losing
+how to * without paying
+how to * without software
+how to * in bulk
+^ to excel
+^ to csv
+^ to pdf
+^ to text
+^ to json
+^ converter online free
+^ without watermark
+^ without signing up
+^ no sign up
+
+[generate]
+generator for
+free generator
+template for
+free template for
+how to create a
+how to make a
+how to write a
+how to write an
+sample letter for
+example of a
+spreadsheet for
+spreadsheet to
+excel formula to
+excel formula for
+google sheets formula to
+free * generator no sign up
+free * template for
+free printable
+^ generator
+^ generator free
+^ maker free
+^ builder free
+^ template free
+^ template excel
+^ template google sheets
+^ spreadsheet template
+
+[check-verify]
+how to check if
+how to find out if
+how to find out who
+how to find out what
+how do i know if
+how do i find out
+how to see who
+how to test if
+how to verify
+how to look up
+website to check if
+check if
+^ checker
+^ checker free
+^ lookup
+^ validator
+^ tester
+^ detector
+^ analyzer
+^ finder
+
+[track-organize]
+how to keep track of
+how to track
+how to organize
+how to manage
+how to remember
+how to monitor
+how to get notified when
+how to plan
+how to budget for
+how to split
+tracker for
+checklist for
+planner for
+log for
+reminder for
+^ tracker
+^ tracker app
+^ tracker free
+^ planner
+^ planner free
+^ scheduler
+^ log template
+^ checklist
+
+[fix-pain]
+why is my
+why does my
+why can't i
+why won't my
+why do i keep
+how do i fix
+how do i stop
+how do i get rid of
+how do i get
+i need help with
+i need to
+i need a
+i want to
+i can't figure out
+i don't know how to
+help me
+how to deal with
+how to avoid
+how to reduce
+how to save money on
+how to get out of
+how to dispute
+how to cancel
+how to appeal
+
+[alternative]
+alternative to
+free alternative to
+cheaper alternative to
+open source alternative to
+simple alternative to
+without paying
+without subscription
+^ alternative free
+^ alternative no subscription
+^ free online no sign up
+^ free no credit card
+
+[audience]
+app for
+software for
+tool for
+tools for
+tracker for small
+software for small
+app for small business to
+spreadsheet for small business
+invoice
+quote template for
+contract template for
+pricing calculator for
+crm for
+scheduling app for
+^ for freelancers
+^ for small business
+^ for teachers
+^ for students
+^ for landlords
+^ for contractors
+^ for nonprofits
+^ for realtors
+^ for nurses
+^ for truckers
+^ for etsy sellers
+^ for youtubers
+^ for parents
+^ for seniors
+^ for couples
+^ for roommates

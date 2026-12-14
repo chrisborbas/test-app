@@ -34,3 +34,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# problem-mining: raw downloads are large and include other people's messages
+/research/data/raw/
+/research/data/cache/
+__pycache__/
