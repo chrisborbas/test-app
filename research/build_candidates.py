@@ -10,6 +10,7 @@ Writes research/data/candidates.csv   one row per distinct need, scored
        research/data/snapshots/autocomplete-YYYY-MM-DD.txt.gz
                                       every suggestion kept in this run, so the next
                                       run can tell which ones are new
+       research/data/summary.json     the totals for this run (report.html shows them)
 
 What it does, in order:
   1. Flattens every suggestion and records which engines offered it, how high
@@ -53,6 +54,7 @@ DEFAULT_IN = os.path.join(HERE, "data", "raw", "autocomplete.jsonl")
 DEFAULT_OUT = os.path.join(HERE, "data", "candidates.csv")
 OUT_FAMILIES = os.path.join(HERE, "data", "families.csv")
 OUT_TEMPLATES = os.path.join(HERE, "data", "templates.csv")
+OUT_SUMMARY = os.path.join(HERE, "data", "summary.json")
 SNAPSHOTS = os.path.join(HERE, "data", "snapshots")
 SNAPSHOT_PREFIX = "autocomplete-"
 NUMBER = re.compile(r"\$?\d[\d,]*(?:\.\d+)?k?")
@@ -248,9 +250,10 @@ def main() -> int:
 
     if not args.no_snapshot and run_date:
         os.makedirs(SNAPSHOTS, exist_ok=True)
-        with gzip.open(os.path.join(SNAPSHOTS, f"{SNAPSHOT_PREFIX}{run_date}.txt.gz"), "wt", encoding="utf-8") as fh:
-            for text in sorted(kept):
-                fh.write(text + "\n")
+        # mtime=0 keeps the file byte-identical when nothing changed
+        snapshot = os.path.join(SNAPSHOTS, f"{SNAPSHOT_PREFIX}{run_date}.txt.gz")
+        with open(snapshot, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", filename="", mtime=0) as gz:
+            gz.write(("\n".join(sorted(kept)) + "\n").encode("utf-8"))
 
     # Families: for every seed pattern, the distinct things people put in the gap.
     families: dict[tuple, dict[str, tuple]] = {}
@@ -319,6 +322,24 @@ def main() -> int:
     ]
     template_rows.sort(key=lambda r: -r["distinct_values"])
     write_csv(OUT_TEMPLATES, template_rows)
+
+    # Totals for this run; report.html reads them for its headline numbers.
+    summary = {
+        "run_date": run_date,
+        "requests": len(latest),
+        "unique_suggestions": len(seen),
+        "kept_suggestions": len(kept),
+        "distinct_needs": total_needs,
+        "patterns": len(family_rows),
+        "number_templates": len(template_rows),
+        "long_questions": sum(
+            1 for text, entry in kept.items() if len(text.split()) >= 9 and len(entry["engines"]) >= 2
+        ),
+        "candidates_listed": min(total_needs, args.top) if args.top else total_needs,
+    }
+    with open(OUT_SUMMARY, "w", encoding="utf-8") as fh:
+        json.dump(summary, fh, indent=2)
+        fh.write("\n")
 
     print(f"{len(latest):,} requests ({run_date}) -> {len(seen):,} unique suggestions")
     for reason, n in dropped.most_common():

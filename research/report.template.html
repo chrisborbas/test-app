@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problem mining findings</title>
+<meta name="claude:search" content="A sortable report of what people ask search engines, chatbots and forums, drawn from one research run. Browse question patterns, number templates, ten thousand ranked needs, community threads and chatbot prompt openings in tables you can search, filter and sort, with a summary of who already answers them. A plain research ledger with a row of section tabs, similar to a keyword research dashboard or a findings report.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+<style>
+:root {
+  /* Layout: a left-aligned research ledger. Masthead with the run facts, one row of
+     section tabs, then each section is a filter row above one dense sortable table. */
+  color-scheme: light;
+  --page: #f4f6fa;         /* cool off-white behind everything */
+  --surface: #ffffff;      /* tables, tiles, inputs */
+  --ink: #171a21;          /* primary text */
+  --ink-2: #5a6170;        /* secondary text, labels */
+  --line: #e2e6ed;         /* hairlines */
+  --line-strong: #c2c8d3;  /* header rules, control borders */
+  --accent: #1757ac;       /* links, active tab, focus */
+  --accent-wash: #e9f1fd;  /* hover and selected fills */
+  --bar: #257de0;          /* data marks */
+  --good: #0aac23; --warn: #fbb315; --serious: #f18a59; --crit: #dc3c3d; /* status, same in both themes */
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0d0f14; --surface: #171a21; --ink: #eceef2; --ink-2: #9aa1ad;
+    --line: #2a2f3a; --line-strong: #434a58; --accent: #84b9f3; --accent-wash: #1a2740; --bar: #338ced;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0f14; --surface: #171a21; --ink: #eceef2; --ink-2: #9aa1ad;
+  --line: #2a2f3a; --line-strong: #434a58; --accent: #84b9f3; --accent-wash: #1a2740; --bar: #338ced;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 15px/1.55 var(--font-body); }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+code { font: 400 13px var(--font-mono); background: var(--accent-wash); padding: 1px 5px; border-radius: 4px; }
+
+.masthead { padding-top: 30px; padding-bottom: 18px; }
+.eyebrow { margin: 0 0 6px; font: 600 13px/1.2 var(--font-display); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); }
+h1 { margin: 0; font: 600 clamp(28px, 4.2vw, 40px)/1.1 var(--font-display); letter-spacing: -.01em; text-wrap: balance; }
+.lede { margin: 10px 0 0; max-width: 62ch; color: var(--ink-2); font-size: 17px; }
+
+.views { position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--line-strong); }
+.tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; }
+.tabs a { flex: none; padding: 12px 12px 10px; border-bottom: 2px solid transparent; color: var(--ink-2); text-decoration: none; font-weight: 500; white-space: nowrap; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+.tabcount { margin-left: 4px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+
+main { padding: 26px 0 40px; }
+h2 { margin: 0 0 6px; font: 600 25px/1.2 var(--font-display); text-wrap: balance; }
+h3 { margin: 30px 0 8px; font: 600 17px/1.3 var(--font-body); text-wrap: balance; }
+.intro { margin: 0 0 18px; max-width: 68ch; color: var(--ink-2); }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0 0 30px; padding: 0; list-style: none; }
+.kpi { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.kpi .label { font-size: 13px; line-height: 1.35; color: var(--ink-2); }
+.kpi .value { margin-top: auto; font: 600 30px/1.1 var(--font-body); }
+
+.overview { display: grid; grid-template-columns: minmax(0, 66ch) minmax(0, 1fr); gap: 16px 48px; align-items: start; }
+.prose p, .prose li { margin: 0 0 10px; }
+.prose ol, .prose ul { margin: 0 0 14px; padding-left: 22px; }
+.prose h2 { margin-top: 34px; font-size: 22px; }
+.prose h2:first-child { margin-top: 0; }
+.prose strong { font-weight: 600; }
+.aside h3:first-child { margin-top: 0; }
+.aside p { margin: 0 0 10px; color: var(--ink-2); font-size: 14px; }
+.sources { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line-strong); font-size: 14px; color: var(--ink-2); }
+.sources p { margin: 0 0 8px; max-width: 90ch; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: flex-end; margin: 0 0 10px; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink-2); }
+.field.grow { flex: 1 1 240px; max-width: 420px; }
+.field input, .field select, .pager select { height: 36px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--ink); font: 400 14px var(--font-body); }
+.field input { width: 100%; }
+.btn { height: 32px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--ink); font: 500 13px var(--font-body); cursor: pointer; }
+.btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.btn:disabled { opacity: .45; cursor: default; }
+.tablemeta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 0 0 8px; font-size: 13px; color: var(--ink-2); }
+.tablemeta .count { margin: 0 auto 0 0; font-variant-numeric: tabular-nums; }
+
+.tablewrap { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+thead th { border-bottom-color: var(--line-strong); font-weight: 600; font-size: 13px; white-space: nowrap; }
+thead th.sortable { padding: 0; }
+.sort { display: flex; align-items: center; gap: 6px; width: 100%; padding: 9px 12px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.sort:hover { color: var(--accent); }
+th.num .sort { justify-content: flex-end; }
+.arrow { width: 8px; height: 12px; flex: none; }
+.arrow path { fill: currentColor; opacity: .28; }
+th[aria-sort="ascending"] .arrow .up, th[aria-sort="descending"] .arrow .down { opacity: 1; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: var(--accent-wash); }
+td.num, th.num { text-align: right; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.wide { min-width: 300px; }
+td.mid { min-width: 200px; }
+td.qcol { min-width: 280px; }
+@media (min-width: 721px) and (max-width: 1040px) { .low { display: none; } }
+.sortfield { display: none; }
+.q { font: 400 13px/1.5 var(--font-mono); }
+.slot { color: var(--ink-2); }
+.chip { display: inline-block; margin: 0 4px 2px 0; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 12px; line-height: 20px; color: var(--ink-2); white-space: nowrap; }
+.status { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.status svg { width: 10px; height: 10px; flex: none; }
+.status .good { fill: var(--good); } .status .warn { fill: var(--warn); } .status .serious { fill: var(--serious); } .status .crit { fill: var(--crit); }
+.eng { display: inline-flex; gap: 3px; vertical-align: middle; }
+.eng span { width: 18px; height: 18px; border-radius: 4px; font: 500 11px/18px var(--font-mono); text-align: center; }
+.eng .on { background: var(--accent-wash); color: var(--ink); }
+.eng .off { color: var(--line-strong); }
+.barcell { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.bartrack { display: block; flex: none; width: 96px; height: 8px; }
+.bar { display: block; height: 8px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--bar); }
+.empty td { padding: 28px 12px; text-align: center; color: var(--ink-2); }
+.empty td:hover { background: none; }
+.pager { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: flex-end; margin: 10px 0 0; font-size: 13px; color: var(--ink-2); }
+.pager label { display: inline-flex; align-items: center; gap: 8px; margin-right: auto; }
+.pager select { height: 32px; }
+.pager .page { font-variant-numeric: tabular-nums; }
+.notice { margin: 0 0 16px; padding: 12px 14px; max-width: 80ch; background: var(--surface); border: 1px solid var(--line-strong); border-left: 3px solid var(--warn); border-radius: 6px; }
+.seg { display: inline-flex; margin: 0 0 16px; border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; }
+.seg button { height: 34px; padding: 0 14px; border: 0; border-right: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2); font: 500 14px var(--font-body); cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--accent-wash); color: var(--ink); font-weight: 600; }
+.block + .block { margin-top: 40px; }
+
+table.plain tr:hover td { background: none; }
+
+footer { padding: 18px 0 48px; color: var(--ink-2); font-size: 13px; }
+
+@media (max-width: 980px) { .overview { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  /* Phones: each row becomes a card, and sorting moves from the headings to a Sort by control. */
+  .sortfield { display: flex; }
+  .kpi .value { font-size: 26px; }
+  .datawrap { border: 0; background: none; overflow: visible; }
+  .data, .data tbody, .data tr, .data td { display: block; }
+  .data thead { display: none; }
+  .data tr { margin: 0 0 10px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+  .data tbody tr:hover td { background: none; }
+  .data td { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 10px; min-width: 0; padding: 3px 0; border: 0; text-align: left; white-space: normal; }
+  .data td::before { content: attr(data-label); color: var(--ink-2); font-size: 12px; line-height: 1.75; }
+  .data td:first-child { display: block; padding-bottom: 6px; font-weight: 500; }
+  .data td:first-child::before, .data .empty td::before { content: none; }
+  .data td.blank { display: none; }
+  .data .empty td { display: block; text-align: center; }
+  .data .barcell { flex-direction: row-reverse; justify-content: flex-end; }
+  .bartrack { width: 72px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="masthead wrap">
+  <p class="eyebrow">First run, <span id="run-date">14 December 2026</span></p>
+  <h1>Problem mining findings</h1>
+  <p class="lede">What people ask search engines, chatbots and forums, how often each question repeats, and who already answers it.</p>
+</header>
+
+<nav class="views" aria-label="Sections">
+  <div class="wrap tabs">
+    <a href="#overview" data-view="overview">Overview</a>
+    <a href="#competition" data-view="competition">Who already answers <span class="tabcount" data-count="competition_checks.csv">19</span></a>
+    <a href="#patterns" data-view="patterns">Question patterns <span class="tabcount" data-count="families.csv">254</span></a>
+    <a href="#templates" data-view="templates">Number templates <span class="tabcount" data-count="templates.csv">181</span></a>
+    <a href="#needs" data-view="needs">All needs <span class="tabcount" data-count="candidates.csv">10,000</span></a>
+    <a href="#community" data-view="community">Communities</a>
+    <a href="#ai-prompts" data-view="ai-prompts">AI prompts</a>
+  </div>
+</nav>
+
+<main>
+
+<section class="wrap" id="v-overview">
+  <ul class="kpis">
+    <li class="kpi"><span class="label">Distinct needs found</span><span class="value" data-kpi="needs">115,542</span></li>
+    <li class="kpi"><span class="label">Question patterns</span><span class="value" data-kpi="patterns">254</span></li>
+    <li class="kpi"><span class="label">Long questions, nine words or more</span><span class="value" data-kpi="long">4,019</span></li>
+    <li class="kpi"><span class="label">Needs checked for existing tools</span><span class="value" data-kpi="checked">19</span></li>
+    <li class="kpi"><span class="label">Of those, already served</span><span class="value" data-kpi="served">19 of 19</span></li>
+  </ul>
+
+  <div class="overview">
+    <div class="prose">
+      <h2>In short</h2>
+      <ol>
+        <li><strong>Finding the questions works.</strong> <span data-kpi="needs">115,542</span> distinct needs from search suggestions alone, in <span data-kpi="patterns">254</span> fill-in-the-blank patterns, backed by Reddit, Stack Exchange, Hacker News and 46,000 real chatbot prompts.</li>
+        <li><strong>Finding a question nobody has answered did not.</strong> Nineteen needs were checked properly for existing tools. All nineteen already had several, including needs that are only months old. See <a href="#competition">who already answers</a>.</li>
+        <li><strong>What is left is being better, not being first.</strong> The clearest opening is accuracy. Competing calculators give different answers to the same factual question, and most of them are out of date.</li>
+      </ol>
+
+      <h2>Who already answers them</h2>
+      <ul>
+        <li><strong>The competition is sites built for one topic.</strong> Their addresses say what they are: bakery pricing, toll disputes, towed cars, one student-loan plan, one retired Microsoft product. A hub of unrelated small apps is not what shows up.</li>
+        <li><strong>Behind them are calculator farms</strong>, sites with hundreds of generated calculators that cover nearly every query in this data.</li>
+        <li><strong>They are fast.</strong> A loan plan that opened in July had six calculators by December. A product retired in October already had a site built around replacing it.</li>
+        <li><strong>They are often wrong or stale.</strong> That is the opening.</li>
+      </ul>
+      <p>Small new sites do reach the results for specific questions, so the idea that specific questions are easier to market holds up. "Nobody has built this yet" is not available as a reason to build.</p>
+
+      <h2>Where an opening still exists</h2>
+      <ol>
+        <li><strong>Being right where the others are sloppy.</strong> Paid family leave pays a weekly amount capped at a figure each state resets every year. For Oregon the search found competing pages giving $1,692, $1,636 and $1,523. Oregon's own notice confirms $1,692.16 from 28 June 2026, so the other two are out of date. Colorado shows the same pattern around its current $1,448.02. These tools are generated once and left, so any answer that depends on a figure that changes every year goes stale on them.</li>
+        <li><strong>One topic, done completely.</strong> What ranks is a site about one thing, so the unit to build is a topic, not an app. The <a href="#patterns">question patterns</a> are the menu.</li>
+        <li><strong>Jobs people already pay for.</strong> Crowded, but the money is real. The prices are in the table on this page.</li>
+        <li><strong>Signals nobody else has.</strong> Everything here comes from public data that every competitor can mine too. A search box on your own site that logs what visitors look for and do not find is private data.</li>
+      </ol>
+      <p><strong>Not an opening: racing to new needs.</strong> New laws and retired products are covered within months. The head start is weeks.</p>
+
+      <h2>Suggested next step</h2>
+      <ol>
+        <li>Take one topic where accuracy is checkable. Paid family leave by state fits: one page per state with the current cap, the formula, the date it took effect and a link to the state's notice, with a leave budget calculator on top.</li>
+        <li>Publish it, register the site with Google Search Console, and watch impressions for four weeks.</li>
+        <li>If the pages get impressions, the approach works and the next topic comes from the patterns. If they do not, the lesson cost two weeks.</li>
+        <li>Add a search box and log what people look for either way.</li>
+      </ol>
+
+      <h2>Limits</h2>
+      <ul>
+        <li>No search volumes. A suggestion proves a query is common enough to be offered, not how common.</li>
+        <li>Nineteen competition checks, done by hand. The automated checker has not been run at scale.</li>
+        <li>The stale figures on competing sites come from a search summary of those pages. The correct Oregon and Colorado figures were confirmed against state and insurer notices.</li>
+        <li>US English only. The Stack Exchange data ends in March 2024. The AI chat sample ends in July 2025 and comes from one free chat interface.</li>
+      </ul>
+    </div>
+
+    <div class="aside">
+      <h3>How to use this page</h3>
+      <p>Each section above is a table. Select a column heading to sort by it, and again to reverse. Search and filters sit above each table. Copy rows puts what the table currently shows on your clipboard, ready to paste into a spreadsheet.</p>
+
+      <h3>What was collected</h3>
+      <div class="tablewrap">
+        <table class="plain">
+          <thead><tr><th scope="col">Source</th><th scope="col">Collected</th><th scope="col">Kept</th></tr></thead>
+          <tbody>
+            <tr><td>Search suggestions from Google, Bing and DuckDuckGo</td><td>24,446 requests, 183,497 suggestions</td><td>115,542 distinct needs</td></tr>
+            <tr><td>Real AI chat logs</td><td>744,149 conversations</td><td>46,224 opening prompts from 25,102 people</td></tr>
+            <tr><td>Reddit, 15 subreddits</td><td>About 25,800 posts</td><td>1,448 asking for a tool or a method</td></tr>
+            <tr><td>Stack Exchange, 4 sites</td><td>97,747 questions</td><td>14,866 with 1,000+ views and no accepted answer</td></tr>
+            <tr><td>Hacker News, three years</td><td>5,583 threads</td><td>1,098 asking for a tool or a method</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Jobs people already pay for</h3>
+      <div class="tablewrap">
+        <table class="plain">
+          <thead><tr><th scope="col">Job</th><th scope="col">What is sold today</th></tr></thead>
+          <tbody>
+            <tr><td>Changing your name after marriage</td><td>Form-filling kits, $35 to $219</td></tr>
+            <tr><td>Appealing a property tax assessment</td><td>$49 per property</td></tr>
+            <tr><td>Managing custom orders for a home bakery</td><td>From about $10 a month</td></tr>
+            <tr><td>Pricing baked goods</td><td>Spreadsheets at $4 to $30, an app at $59.99</td></tr>
+            <tr><td>Dividing assets in a divorce</td><td>Spreadsheets at $2 to $72</td></tr>
+            <tr><td>Printing text messages for court</td><td>Six commercial products</td></tr>
+            <tr><td>Converting bank statements to spreadsheets</td><td>Many dedicated services</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="sources">
+    <p><strong>Research cited.</strong>
+      <a href="https://openai.com/index/how-people-are-using-chatgpt/">OpenAI, How people are using ChatGPT</a>,
+      <a href="https://www.anthropic.com/research/economic-index-march-2026-report">Anthropic Economic Index, March 2026</a>,
+      <a href="https://www.semrush.com/blog/chatgpt-search-insights/">Semrush, ChatGPT search insights</a>,
+      <a href="https://ahrefs.com/blog/ai-overviews-reduce-clicks-update">Ahrefs, AI Overviews reduce clicks by 58%</a>,
+      <a href="https://seerinteractive.com/insights/aio-impact-on-google-ctr-2026-update">Seer Interactive, 2026 update</a>.</p>
+    <p><strong>Paid leave figures.</strong>
+      <a href="https://www.oregon.gov/employ/NewsAndMedia/Press%20Releases%20Archives/05.29.26%20Minimum%20Maximum%20Weekly%20Benefit%20Amounts.pdf">Oregon Employment Department notice, 29 May 2026</a>,
+      <a href="https://www.littler.com/news-analysis/asap/mid-year-paid-family-medical-leave-update-june-2026">Littler mid-year update</a>,
+      <a href="https://www.guardianlife.com/absence-management/blog/co-or-me-updates-to-saww">Guardian wage updates</a>.</p>
+    <p><strong>Data.</strong>
+      <a href="https://huggingface.co/datasets/allenai/WildChat-4.8M">WildChat</a> (Allen Institute for AI),
+      <a href="https://archive.org/details/stackexchange">Stack Exchange data dump</a>,
+      <a href="https://arctic-shift.photon-reddit.com">Arctic Shift Reddit archive</a>,
+      <a href="https://hn.algolia.com/api">Hacker News Search</a>.</p>
+  </div>
+</section>
+
+<section class="wrap" id="v-competition" hidden>
+  <h2>Who already answers</h2>
+  <p class="intro">Nineteen needs checked with a deeper web search or on a real results page. Every one already had dedicated tools or pages. An earlier quick search had missed most of them, because it leaves out small specialised sites.</p>
+  <div id="t-competition"><p class="intro">Loading the table.</p></div>
+</section>
+
+<section class="wrap" id="v-patterns" hidden>
+  <h2>Question patterns</h2>
+  <p class="intro">Each row is a sentence people finish in different ways. Endings counts the different completions search engines suggest. A pattern with hundreds of endings is one tool with hundreds of pages. Where the fixed words come last, only Google can complete the start, so the two-engine count does not apply.</p>
+  <div id="t-patterns"><p class="intro">Loading the table.</p></div>
+</section>
+
+<section class="wrap" id="v-templates" hidden>
+  <h2>Number templates</h2>
+  <p class="intro">Questions that repeat with different numbers in them. The # marks where the number goes. One calculator answers every variation of a row.</p>
+  <div id="t-templates"><p class="intro">Loading the table.</p></div>
+</section>
+
+<section class="wrap" id="v-needs" hidden>
+  <h2>All needs</h2>
+  <p class="intro">The <span data-kpi="listed">10,000</span> highest-scoring of <span data-kpi="needs">115,542</span> needs. The score is a sorting aid built from how many engines suggest a query, how many wordings it has and how specific it is. It is not search volume. Well-known queries float to the top, so raise the minimum words to reach the long tail.</p>
+  <div id="t-needs"><p class="intro">Loading the table.</p></div>
+</section>
+
+<section class="wrap" id="v-community" hidden>
+  <h2>Communities</h2>
+  <p class="intro">Posts and questions where people ask for a tool or a method, most discussed first. Titles link to the original thread.</p>
+  <div class="seg" role="group" aria-label="Community source">
+    <button type="button" id="seg-reddit" data-source="reddit" aria-pressed="true">Reddit</button>
+    <button type="button" id="seg-stackexchange" data-source="stackexchange" aria-pressed="false">Stack Exchange</button>
+    <button type="button" id="seg-hn" data-source="hn" aria-pressed="false">Hacker News</button>
+  </div>
+  <div data-source-panel="reddit">
+    <p class="intro">Request-shaped posts from 15 subreddits over up to 60 days, the 40 most discussed in each.</p>
+    <div id="t-reddit"><p class="intro">Loading the table.</p></div>
+  </div>
+  <div data-source-panel="stackexchange" hidden>
+    <p class="intro">Questions with 1,000 or more views and no accepted answer, ordered by views per year. The data ends in March 2024.</p>
+    <div id="t-stackexchange"><p class="intro">Loading the table.</p></div>
+  </div>
+  <div data-source-panel="hn" hidden>
+    <p class="intro">Ask HN threads from the last three years that ask for a tool or a method.</p>
+    <div id="t-hn"><p class="intro">Loading the table.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="v-ai-prompts" hidden>
+  <h2>AI prompts</h2>
+  <p class="intro">From 46,224 real opening prompts by 25,102 people, November 2023 to July 2025. The sample is one free chat interface and leans towards programmers, students and users outside the US.</p>
+  <div class="block">
+    <h3>How prompts start</h3>
+    <p class="intro">When many different people start a prompt with the same words, that is a job people do over and over through a chat box.</p>
+    <div id="t-openings"><p class="intro">Loading the table.</p></div>
+  </div>
+  <div class="block">
+    <h3>Kind of job</h3>
+    <p class="intro">A rough split by simple rules. About a third of prompts could not be classified, so read it for proportions only.</p>
+    <div id="t-jobs"><p class="intro">Loading the table.</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">Built from the CSV files in research/data. After re-running the pipeline, run build_report.py to refresh every table.</footer>
+
+<script id="report-data" type="application/json"></script>
+<script>
+(() => {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  const VIEWS = ['overview', 'competition', 'patterns', 'templates', 'needs', 'community', 'ai-prompts'];
+  const nf = new Intl.NumberFormat('en-US');
+  const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+
+  // ---- small DOM helpers. Text always goes in through textContent. ----
+  function h(tag, props, ...kids) {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props || {})) {
+      if (value == null || value === false) continue;
+      if (key === 'class') node.className = value;
+      else if (key === 'text') node.textContent = value;
+      else node.setAttribute(key, value === true ? '' : value);
+    }
+    for (const kid of kids.flat()) if (kid != null) node.append(kid);
+    return node;
+  }
+  function svg(tag, attrs, ...kids) {
+    const node = document.createElementNS(NS, tag);
+    for (const [key, value] of Object.entries(attrs || {})) node.setAttribute(key, value);
+    for (const kid of kids) node.append(kid);
+    return node;
+  }
+
+  // ---- CSV (quoted fields, doubled quotes, CRLF) ----
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], field = '', quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (quoted) {
+        if (ch === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else quoted = false; }
+        else field += ch;
+      } else if (ch === '"') quoted = true;
+      else if (ch === ',') { row.push(field); field = ''; }
+      else if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+      else if (ch !== '\r') field += ch;
+    }
+    if (field !== '' || row.length) { row.push(field); rows.push(row); }
+    const head = rows.shift() || [];
+    return rows.filter(r => r.length > 1 || r[0] !== '').map(r => {
+      const record = {};
+      head.forEach((name, j) => { record[name] = r[j] === undefined ? '' : r[j]; });
+      return record;
+    });
+  }
+
+  // ---- cell renderers ----
+  const ENGINES = [['google', 'Google'], ['bing', 'Bing'], ['ddg', 'DuckDuckGo']];
+  function engineMarks(value) {
+    const have = new Set(String(value).split('+'));
+    const names = ENGINES.filter(([key]) => have.has(key)).map(([, name]) => name);
+    const wrap = h('span', { class: 'eng', role: 'img', 'aria-label': 'Suggested by ' + (names.join(', ') || 'no engine'), title: names.join(', ') });
+    for (const [key, name] of ENGINES) wrap.append(h('span', { class: have.has(key) ? 'on' : 'off', 'aria-hidden': 'true', text: name[0] }));
+    return wrap;
+  }
+  function barCell(value, max) {
+    const bar = h('span', { class: 'bar' });
+    bar.style.width = Math.max(2, Math.round(100 * value / max)) + '%';
+    return h('div', { class: 'barcell' }, h('span', { class: 'bartrack', 'aria-hidden': 'true' }, bar), h('span', { text: nf.format(value) }));
+  }
+  function slots(text, token) {
+    const span = h('span', { class: 'q' });
+    String(text).split(token).forEach((part, i) => {
+      if (i) span.append(h('span', { class: 'slot', text: token }));
+      if (part) span.append(part);
+    });
+    return span;
+  }
+  function chips(value) {
+    const wrap = h('span', { class: 'chips' });
+    String(value).split('|').filter(Boolean).forEach(v => wrap.append(h('span', { class: 'chip', text: v })));
+    return wrap;
+  }
+  const STATUS = {
+    open: ['good', 'Open', svg('circle', { cx: 5, cy: 5, r: 4.5 })],
+    thin: ['warn', 'Thin', svg('path', { d: 'M5 .5 9.8 9.5H.2z' })],
+    contested: ['serious', 'Contested', svg('path', { d: 'M5 0 10 5 5 10 0 5z' })],
+    crowded: ['crit', 'Crowded', svg('rect', { x: .5, y: .5, width: 9, height: 9, rx: 1.5 })],
+  };
+  function statusChip(verdict) {
+    const key = Object.keys(STATUS).find(k => String(verdict).startsWith(k));
+    if (!key) return h('span', { text: verdict });
+    const [cls, label, shape] = STATUS[key];
+    const glyph = shape.cloneNode(true);
+    glyph.setAttribute('class', cls);
+    return h('span', { class: 'status' }, svg('svg', { viewBox: '0 0 10 10', 'aria-hidden': 'true' }, glyph), label);
+  }
+  function link(title, url) {
+    return /^https:\/\//.test(url) ? h('a', { href: url, rel: 'noopener noreferrer', text: title }) : h('span', { text: title });
+  }
+
+  // ---- column and filter shorthands ----
+  const text = (key, label, more) => Object.assign({ key, label, value: r => r[key], cell: r => r[key], text: r => r[key] }, more);
+  const number = (key, label, more) => Object.assign({
+    key, label, num: true, value: r => r[key],
+    cell: r => (r[key] == null ? 'n/a' : nf.format(r[key])), text: r => (r[key] == null ? '' : r[key]),
+  }, more);
+  function facet(rows, get) {
+    const counts = new Map();
+    for (const row of rows) for (const v of [].concat(get(row))) if (v) counts.set(v, (counts.get(v) || 0) + 1);
+    return [...counts].sort((a, b) => b[1] - a[1] || collator.compare(a[0], b[0]))
+      .map(([value, n]) => ({ value, label: value + ' (' + nf.format(n) + ')' }));
+  }
+  function compare(a, b, dir) {
+    const aEmpty = a == null || a === '', bEmpty = b == null || b === '';
+    if (aEmpty || bEmpty) return aEmpty === bEmpty ? 0 : aEmpty ? 1 : -1;   // blanks last, either direction
+    if (typeof a === 'number' && typeof b === 'number') return (a - b) * dir;
+    return collator.compare(String(a), String(b)) * dir;
+  }
+
+  // ---- the table ----
+  class DataTable {
+    constructor(host, cfg) {
+      this.host = host;
+      this.cfg = cfg;
+      this.rows = cfg.rows;
+      this.cols = cfg.columns.filter(c => !c.copyOnly);
+      this.state = { q: '', filters: {}, sortKey: cfg.sort[0], sortDir: cfg.sort[1], page: 0, pageSize: cfg.pageSize || 50 };
+      for (const row of this.rows) row._s = cfg.search.map(k => row[k] || '').join(' | ').toLowerCase();
+      this.max = {};
+      for (const c of this.cols) if (c.bar) this.max[c.key] = this.rows.reduce((m, r) => Math.max(m, c.value(r) || 0), 1);
+      this.build();
+      this.update();
+    }
+
+    build() {
+      const { cfg, state } = this;
+      const id = cfg.id;
+      this.selects = {};
+
+      this.search = h('input', { type: 'search', id: id + '-search', placeholder: cfg.placeholder, autocomplete: 'off' });
+      let timer;
+      this.search.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => { state.q = this.search.value.trim().toLowerCase(); state.page = 0; this.update(); }, 120);
+      });
+      const filters = h('div', { class: 'filters' },
+        h('label', { class: 'field grow', for: id + '-search' }, h('span', { text: 'Search' }), this.search));
+      for (const f of cfg.filters || []) {
+        if (f.options.length < 2) continue;
+        const select = h('select', { id: id + '-' + f.id }, h('option', { value: '', text: f.all }));
+        for (const option of f.options) select.append(h('option', { value: option.value, text: option.label }));
+        select.addEventListener('change', () => { state.filters[f.id] = select.value; state.page = 0; this.update(); });
+        this.selects[f.id] = select;
+        filters.append(h('label', { class: 'field', for: id + '-' + f.id }, h('span', { text: f.label }), select));
+      }
+
+      this.sortSelect = h('select', { id: id + '-sort' });
+      for (const c of this.cols) {
+        const orders = c.num ? [['desc', 'highest first'], ['asc', 'lowest first']] : [['asc', 'A to Z'], ['desc', 'Z to A']];
+        for (const [dir, words] of orders) this.sortSelect.append(h('option', { value: c.key + ':' + dir, text: c.label + ', ' + words }));
+      }
+      this.sortSelect.addEventListener('change', () => {
+        [state.sortKey, state.sortDir] = this.sortSelect.value.split(':');
+        state.page = 0;
+        this.update();
+      });
+      filters.append(h('label', { class: 'field sortfield', for: id + '-sort' }, h('span', { text: 'Sort by' }), this.sortSelect));
+
+      this.count = h('p', { class: 'count', 'aria-live': 'polite' });
+      this.copied = h('span', { role: 'status' });
+      const copy = h('button', { class: 'btn', type: 'button', text: 'Copy rows' });
+      copy.addEventListener('click', () => this.copy());
+      const meta = h('div', { class: 'tablemeta' }, this.count, this.copied, copy);
+
+      const headRow = h('tr');
+      this.heads = {};
+      for (const c of this.cols) {
+        const arrow = svg('svg', { class: 'arrow', viewBox: '0 0 8 12', 'aria-hidden': 'true' },
+          svg('path', { class: 'up', d: 'M4 0 8 5H0z' }), svg('path', { class: 'down', d: 'M4 12 0 7h8z' }));
+        const button = h('button', { class: 'sort', type: 'button', title: c.hint || ('Sort by ' + c.label.toLowerCase()) }, h('span', { text: c.label }), arrow);
+        button.addEventListener('click', () => {
+          if (state.sortKey === c.key) state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+          else { state.sortKey = c.key; state.sortDir = c.num ? 'desc' : 'asc'; }
+          state.page = 0;
+          this.update();
+        });
+        const th = h('th', { scope: 'col', class: ['sortable', c.num ? 'num' : '', c.low ? 'low' : ''].join(' ').trim() }, button);
+        this.heads[c.key] = th;
+        headRow.append(th);
+      }
+      this.body = h('tbody');
+      const table = h('table', { class: 'data' }, h('thead', null, headRow), this.body);
+
+      this.prev = h('button', { class: 'btn', type: 'button', text: 'Previous' });
+      this.next = h('button', { class: 'btn', type: 'button', text: 'Next' });
+      this.prev.addEventListener('click', () => { state.page--; this.update(); });
+      this.next.addEventListener('click', () => { state.page++; this.update(); });
+      this.pageLabel = h('span', { class: 'page' });
+      const size = h('select', { id: id + '-size' });
+      for (const n of [25, 50, 100, 250]) size.append(h('option', { value: n, text: String(n), selected: n === state.pageSize }));
+      size.addEventListener('change', () => { state.pageSize = Number(size.value); state.page = 0; this.update(); });
+      this.pager = h('div', { class: 'pager' },
+        h('label', { for: id + '-size' }, 'Rows per page', size), this.prev, this.pageLabel, this.next);
+
+      this.host.append(filters, meta, h('div', { class: 'tablewrap datawrap' }, table), this.pager);
+    }
+
+    reset() {
+      this.search.value = '';
+      this.state.q = '';
+      this.state.filters = {};
+      this.state.page = 0;
+      for (const select of Object.values(this.selects)) select.value = '';
+      this.update();
+    }
+
+    update() {
+      const { cfg, state } = this;
+      const terms = state.q ? state.q.split(/\s+/) : [];
+      const active = (cfg.filters || []).filter(f => state.filters[f.id]);
+      const matched = this.rows.filter(r => terms.every(t => r._s.includes(t)) && active.every(f => f.test(r, state.filters[f.id])));
+      const col = this.cols.find(c => c.key === state.sortKey);
+      const dir = state.sortDir === 'asc' ? 1 : -1;
+      this.view = matched.map((row, i) => [col.value(row), i, row])
+        .sort((a, b) => compare(a[0], b[0], dir) || a[1] - b[1]).map(entry => entry[2]);
+
+      const pages = Math.max(1, Math.ceil(this.view.length / state.pageSize));
+      state.page = Math.min(Math.max(state.page, 0), pages - 1);
+      const start = state.page * state.pageSize;
+      const shown = this.view.slice(start, start + state.pageSize);
+
+      for (const c of this.cols) {
+        this.heads[c.key].setAttribute('aria-sort', c.key === state.sortKey ? (state.sortDir === 'asc' ? 'ascending' : 'descending') : 'none');
+      }
+      this.sortSelect.value = state.sortKey + ':' + state.sortDir;
+      this.body.textContent = '';
+      if (!shown.length) {
+        const clear = h('button', { class: 'btn', type: 'button', text: 'Clear search and filters' });
+        clear.addEventListener('click', () => this.reset());
+        this.body.append(h('tr', { class: 'empty' }, h('td', { colspan: this.cols.length }, 'No rows match. ', clear)));
+      }
+      for (const row of shown) {
+        const tr = h('tr');
+        for (const c of this.cols) {
+          const td = h('td', { class: [c.num ? 'num' : '', c.low ? 'low' : '', c.cls || ''].join(' ').trim() || null, 'data-label': c.label });
+          const content = c.bar ? barCell(c.value(row), this.max[c.key]) : c.cell(row);
+          if (content instanceof Node) td.append(content); else td.textContent = content == null ? '' : String(content);
+          if (!td.textContent && !td.querySelector('svg, .eng')) td.classList.add('blank');
+          tr.append(td);
+        }
+        this.body.append(tr);
+      }
+
+      const total = this.rows.length, n = this.view.length;
+      const range = n ? nf.format(start + 1) + ' to ' + nf.format(start + shown.length) + ' of ' : '';
+      this.count.textContent = n === total
+        ? 'Showing ' + range + nf.format(total) + ' rows'
+        : 'Showing ' + range + nf.format(n) + ' matching rows, out of ' + nf.format(total);
+      this.pageLabel.textContent = 'Page ' + nf.format(state.page + 1) + ' of ' + nf.format(pages);
+      this.prev.disabled = state.page === 0;
+      this.next.disabled = state.page >= pages - 1;
+      this.pager.hidden = total <= 25;
+    }
+
+    copy() {
+      const cols = this.cfg.columns;
+      const clean = value => String(value == null ? '' : value).replace(/[\t\r\n]+/g, ' ');
+      const lines = [cols.map(c => c.label).join('\t')];
+      for (const row of this.view) lines.push(cols.map(c => clean(c.text(row))).join('\t'));
+      const say = message => {
+        this.copied.textContent = message;
+        clearTimeout(this.copyTimer);
+        this.copyTimer = setTimeout(() => { this.copied.textContent = ''; }, 5000);
+      };
+      const blocked = () => say('The browser blocked copying. Select the rows and copy them by hand.');
+      try {
+        navigator.clipboard.writeText(lines.join('\n'))
+          .then(() => say('Copied ' + nf.format(this.view.length) + ' rows. Paste them into a spreadsheet.'), blocked);
+      } catch (err) { blocked(); }
+    }
+  }
+
+  // ---- data ----
+  const FILES = ['summary.json', 'competition_checks.csv', 'families.csv', 'templates.csv', 'candidates.csv',
+    'reddit_top.csv', 'stackexchange_top.csv', 'hn_top.csv', 'ai_openings.csv', 'ai_jobs.csv'];
+  const data = {};
+  const count = value => (value === '' || value == null ? null : Number(value));
+  const engineCount = value => (value ? String(value).split('+').length : 0);
+  const PREPARE = {
+    'competition_checks.csv': r => { r.found = count(r.tools_and_pages_found); },
+    'families.csv': r => {
+      r.endings = count(r.distinct_fill_ins);
+      r.confirmed = r.pattern.startsWith('___') ? null : count(r.confirmed_by_2plus_engines);
+    },
+    'templates.csv': r => { r.values = count(r.distinct_values); r.engineCount = engineCount(r.engines); },
+    'candidates.csv': r => { r.score = count(r.score); r.words = count(r.words); r.variants = count(r.variants); r.engineCount = engineCount(r.engines); },
+    'reddit_top.csv': r => { r.comments = count(r.comments); },
+    'stackexchange_top.csv': r => { r.views_per_year = count(r.views_per_year); r.views = count(r.views); r.answers = count(r.answers); r.year = r.created.slice(0, 4); },
+    'hn_top.csv': r => { r.comments = count(r.comments); r.points = count(r.points); },
+    'ai_openings.csv': r => { r.users = count(r.distinct_users); r.prompts = count(r.prompts); r.via = count(r.pct_sent_by_third_party_apps); },
+    'ai_jobs.csv': r => { r.prompts = count(r.prompts); r.share = count(r.share_of_prompts_pct); r.users = count(r.distinct_users); r.userShare = count(r.share_of_users_pct); },
+  };
+  // build_report.py puts every data file inside the page, so it opens straight from disk.
+  // The template on its own (no data inside) reads the data folder beside it instead.
+  let bundle = {};
+  try { bundle = JSON.parse(document.getElementById('report-data').textContent || '{}'); } catch (err) { bundle = {}; }
+  async function load(name) {
+    let body = bundle[name];
+    if (body == null) {
+      const response = await fetch('data/' + name);
+      if (!response.ok) throw new Error(name + ' returned ' + response.status);
+      body = await response.text();
+    }
+    if (name.endsWith('.json')) return JSON.parse(body);
+    const rows = parseCSV(body);
+    if (PREPARE[name]) rows.forEach(PREPARE[name]);
+    return rows;
+  }
+
+  function mount(hostId, file, build) {
+    const host = document.getElementById(hostId);
+    host.textContent = '';
+    if (!data[file]) {
+      host.append(h('p', { class: 'notice' }, 'This table has no data: ', h('code', { text: file }),
+        ' is missing from the page. Rebuild the report with ', h('code', { text: 'python3 research/build_report.py' }), '.'));
+      return;
+    }
+    try { new DataTable(host, build(data[file])); }
+    catch (err) { host.textContent = ''; host.append(h('p', { class: 'notice', text: 'This table could not be drawn: ' + err.message })); }
+  }
+
+  const TABLES = [
+    ['t-competition', 'competition_checks.csv', rows => ({
+      id: 'competition', rows, search: ['need', 'sites', 'note'], placeholder: 'Search needs, sites and notes', sort: ['found', 'desc'],
+      filters: [{ id: 'verdict', label: 'Verdict', all: 'Any verdict', options: facet(rows, r => r.verdict), test: (r, v) => r.verdict === v }],
+      columns: [
+        text('need', 'Need', { cls: 'mid' }),
+        number('found', 'Tools and pages found'),
+        { key: 'verdict', label: 'Verdict', value: r => r.verdict, cell: r => statusChip(r.verdict), text: r => r.verdict },
+        text('sites', 'Sites', { cls: 'wide' }),
+        text('checked_with', 'How it was checked', { low: true }),
+        text('note', 'Note', { cls: 'wide' }),
+      ],
+    })],
+    ['t-patterns', 'families.csv', rows => ({
+      id: 'patterns', rows, search: ['pattern', 'examples', 'group'], placeholder: 'Search patterns and examples', sort: ['endings', 'desc'],
+      filters: [{ id: 'group', label: 'Seed group', all: 'All groups', options: facet(rows, r => r.group.split('|')), test: (r, v) => r.group.split('|').includes(v) }],
+      columns: [
+        { key: 'pattern', label: 'Pattern', value: r => r.pattern, cell: r => slots(r.pattern, '___'), text: r => r.pattern, cls: 'mid' },
+        { key: 'group', label: 'Seed group', value: r => r.group, cell: r => chips(r.group), text: r => r.group, low: true },
+        number('endings', 'Different endings', { bar: true }),
+        number('confirmed', 'On 2+ engines', { hint: 'Endings suggested by at least two search engines' }),
+        text('examples', 'Examples', { cls: 'wide' }),
+      ],
+    })],
+    ['t-templates', 'templates.csv', rows => ({
+      id: 'templates', rows, search: ['template', 'examples'], placeholder: 'Search templates and examples', sort: ['values', 'desc'],
+      filters: [{ id: 'shape', label: 'Kind of answer', all: 'Any kind', options: facet(rows, r => r.shape), test: (r, v) => r.shape === v }],
+      columns: [
+        { key: 'template', label: 'Question with a number slot', value: r => r.template, cell: r => slots(r.template, '#'), text: r => r.template, cls: 'mid' },
+        { key: 'shape', label: 'Kind of answer', value: r => r.shape, cell: r => chips(r.shape), text: r => r.shape },
+        number('values', 'Different values', { bar: true }),
+        { key: 'engineCount', label: 'Suggested by', num: true, value: r => r.engineCount, cell: r => engineMarks(r.engines), text: r => r.engines, low: true },
+        text('examples', 'Examples', { cls: 'wide' }),
+      ],
+    })],
+    ['t-needs', 'candidates.csv', rows => ({
+      id: 'needs', rows, search: ['query', 'other_wordings'], placeholder: 'Search what people type', sort: ['score', 'desc'],
+      filters: [
+        { id: 'shape', label: 'Kind of answer', all: 'Any kind', options: facet(rows, r => r.shape), test: (r, v) => r.shape === v },
+        { id: 'group', label: 'Seed group', all: 'All groups', options: facet(rows, r => r.groups.split('|')), test: (r, v) => r.groups.split('|').includes(v) },
+        { id: 'engines', label: 'Suggested by', all: 'Any number of engines',
+          options: [{ value: '2', label: 'At least 2 engines' }, { value: '3', label: 'All 3 engines' }], test: (r, v) => r.engineCount >= Number(v) },
+        { id: 'words', label: 'Minimum words', all: 'Any length',
+          options: [5, 6, 7, 8, 10].map(n => ({ value: String(n), label: n + ' or more' })), test: (r, v) => r.words >= Number(v) },
+      ],
+      columns: [
+        { key: 'query', label: 'What people type', value: r => r.query, cell: r => h('span', { class: 'q', text: r.query }), text: r => r.query, cls: 'qcol' },
+        { key: 'shape', label: 'Kind of answer', value: r => r.shape, cell: r => chips(r.shape), text: r => r.shape },
+        number('score', 'Score', { hint: 'A sorting aid, not search volume' }),
+        number('words', 'Words'),
+        number('variants', 'Wordings', { hint: 'Different wordings of the same need' }),
+        { key: 'engineCount', label: 'Suggested by', num: true, value: r => r.engineCount, cell: r => engineMarks(r.engines), text: r => r.engines },
+        { key: 'groups', label: 'Seed group', value: r => r.groups, cell: r => chips(r.groups), text: r => r.groups, low: true },
+        text('other_wordings', 'Other wordings', { cls: 'mid', low: true }),
+      ],
+    })],
+    ['t-reddit', 'reddit_top.csv', rows => ({
+      id: 'reddit', rows, search: ['title', 'subreddit'], placeholder: 'Search post titles', sort: ['comments', 'desc'],
+      filters: [{ id: 'subreddit', label: 'Subreddit', all: 'All subreddits', options: facet(rows, r => r.subreddit), test: (r, v) => r.subreddit === v }],
+      columns: [
+        { key: 'title', label: 'Post', value: r => r.title, cell: r => link(r.title, r.url), text: r => r.title, cls: 'wide' },
+        text('subreddit', 'Subreddit'),
+        number('comments', 'Comments'),
+        text('created', 'Posted', { low: true }),
+        { key: 'url', label: 'Link', copyOnly: true, text: r => r.url },
+      ],
+    })],
+    ['t-stackexchange', 'stackexchange_top.csv', rows => ({
+      id: 'stackexchange', rows, search: ['title', 'tags', 'site'], placeholder: 'Search questions and tags', sort: ['views_per_year', 'desc'],
+      filters: [{ id: 'site', label: 'Site', all: 'All sites', options: facet(rows, r => r.site), test: (r, v) => r.site === v }],
+      columns: [
+        { key: 'title', label: 'Question', value: r => r.title, cell: r => link(r.title, r.url), text: r => r.title, cls: 'wide' },
+        text('site', 'Site'),
+        number('views_per_year', 'Views per year'),
+        number('views', 'Views', { low: true }),
+        number('answers', 'Answers'),
+        text('year', 'Asked', { low: true }),
+        text('tags', 'Tags', { low: true, cls: 'mid' }),
+        { key: 'url', label: 'Link', copyOnly: true, text: r => r.url },
+      ],
+    })],
+    ['t-hn', 'hn_top.csv', rows => ({
+      id: 'hn', rows, search: ['title'], placeholder: 'Search thread titles', sort: ['comments', 'desc'],
+      columns: [
+        { key: 'title', label: 'Thread', value: r => r.title, cell: r => link(r.title, r.url), text: r => r.title, cls: 'wide' },
+        number('comments', 'Comments'),
+        number('points', 'Points'),
+        text('created', 'Posted', { low: true }),
+        { key: 'url', label: 'Link', copyOnly: true, text: r => r.url },
+      ],
+    })],
+    ['t-openings', 'ai_openings.csv', rows => ({
+      id: 'openings', rows, search: ['opening'], placeholder: 'Search openings', sort: ['users', 'desc'],
+      columns: [
+        { key: 'opening', label: 'Prompt starts with', value: r => r.opening, cell: r => h('span', { class: 'q', text: r.opening }), text: r => r.opening, cls: 'mid' },
+        number('users', 'Different people', { bar: true }),
+        number('prompts', 'Prompts'),
+        number('via', 'Sent by another app', { cell: r => r.via + '%', hint: 'Share of these prompts that arrived through a third-party app' }),
+      ],
+    })],
+    ['t-jobs', 'ai_jobs.csv', rows => ({
+      id: 'jobs', rows, search: ['job'], placeholder: 'Search jobs', sort: ['prompts', 'desc'],
+      columns: [
+        text('job', 'Job', { cls: 'mid' }),
+        number('prompts', 'Prompts', { bar: true }),
+        number('share', 'Share of prompts', { cell: r => r.share + '%' }),
+        number('users', 'People'),
+        number('userShare', 'Share of people', { cell: r => r.userShare + '%' }),
+      ],
+    })],
+  ];
+
+  function fillNumbers() {
+    const summary = data['summary.json'];
+    const checks = data['competition_checks.csv'];
+    const values = {};
+    if (summary) {
+      values.needs = nf.format(summary.distinct_needs);
+      values.patterns = nf.format(summary.patterns);
+      values.long = nf.format(summary.long_questions);
+      values.listed = nf.format(summary.candidates_listed);
+      const date = new Date(summary.run_date + 'T00:00:00Z');
+      if (!isNaN(date)) document.getElementById('run-date').textContent =
+        date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    }
+    if (checks) {
+      values.checked = nf.format(checks.length);
+      values.served = nf.format(checks.filter(r => r.found > 0).length) + ' of ' + nf.format(checks.length);
+    }
+    document.querySelectorAll('[data-kpi]').forEach(node => { if (values[node.dataset.kpi]) node.textContent = values[node.dataset.kpi]; });
+    document.querySelectorAll('[data-count]').forEach(node => { if (data[node.dataset.count]) node.textContent = nf.format(data[node.dataset.count].length); });
+  }
+
+  // ---- sections ----
+  const masthead = document.querySelector('.masthead');
+  let current = null;
+  function route() {
+    const wanted = decodeURIComponent(location.hash.slice(1));
+    const name = VIEWS.includes(wanted) ? wanted : 'overview';
+    for (const view of VIEWS) document.getElementById('v-' + view).hidden = view !== name;
+    document.querySelectorAll('.tabs a').forEach(a => {
+      if (a.dataset.view !== name) { a.removeAttribute('aria-current'); return; }
+      a.setAttribute('aria-current', 'page');
+      a.parentElement.scrollLeft = Math.max(0, a.offsetLeft - 40);   // keep the active tab in view on narrow screens
+    });
+    const tabsTop = masthead.offsetTop + masthead.offsetHeight;
+    if (current && current !== name && window.scrollY > tabsTop) window.scrollTo(0, tabsTop);
+    current = name;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  document.querySelectorAll('.seg button').forEach(button => button.addEventListener('click', () => {
+    document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    document.querySelectorAll('[data-source-panel]').forEach(panel => { panel.hidden = panel.dataset.sourcePanel !== button.dataset.source; });
+  }));
+
+  Promise.allSettled(FILES.map(load)).then(results => {
+    results.forEach((result, i) => { if (result.status === 'fulfilled') data[FILES[i]] = result.value; });
+    fillNumbers();
+    for (const [hostId, file, build] of TABLES) mount(hostId, file, build);
+  });
+})();
+</script>
+</body>
+</html>

@@ -58,7 +58,7 @@ patterns mined, 206 have 100 or more different endings.
 | spreadsheet for ___ | 512 | 181 | resellers, rental income and expenses, divorce assets, golf scramble as a team of 4 |
 | how to budget for ___ | 388 | 122 | maternity leave, a baby, moving out of parents house, irregular expenses |
 
-All 254 are in `data/families.csv`. 4,124 suggestions are nine words or longer
+All 254 are in `data/families.csv`. 4,019 suggestions are nine words or longer
 and confirmed by two engines: these are the long, specific questions, for
 example "how to find out who called me on no caller id", "can i afford to
 live on my own calculator", "how to keep track of your kids on a cruise".

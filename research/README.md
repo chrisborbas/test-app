@@ -5,6 +5,8 @@ AI assistants to solve, so that whatever gets built for the app hub has demand
 before the first line of code.
 
 The first run (14 December 2026) is written up in [FINDINGS.md](FINDINGS.md).
+To browse the results, open `report.html` in a browser: it is one file holding
+the summary and every table, each one searchable, filterable and sortable.
 
 ## The idea
 
@@ -86,6 +88,9 @@ python3 research/analyze_ai_prompts.py         # ai_jobs.csv, ai_openings.csv
 
 # 3. Check who already answers the ones you like (run from a home connection)
 python3 research/check_serp.py --queries my_queries.txt   # serp_checks.csv
+
+# 4. Put everything in one page
+python3 research/build_report.py               # report.html
 ```
 
 Raw downloads go to `research/data/raw/` and `research/data/cache/`, which are
@@ -96,12 +101,14 @@ Everything in `research/data/*.csv` is small, aggregated and committed.
 
 | File | Read it for |
 | --- | --- |
+| `report.html` | Everything below in one page you can sort, search and filter. Built by `build_report.py` from `report.template.html` and the data files, so rebuild it after a new run rather than editing it. |
 | `data/families.csv` | **Start here.** One row per pattern, with how many different endings people give it and examples. This is where multi-page opportunities show up. |
 | `data/templates.csv` | Queries repeated with different numbers ("can I afford a # house on # salary"). Each row is one calculator that answers many searches. |
 | `data/candidates.csv` | The top 10,000 individual needs, scored. Head terms float to the top, so filter: `words >= 6`, `shape != content`, engines containing `+`. |
 | `data/reddit_top.csv`, `hn_top.csv`, `stackexchange_top.csv` | Community evidence, most-discussed first, with links. |
 | `data/ai_openings.csv` | The ways hundreds of different people start a chatbot prompt: repeated jobs a single-purpose tool could do. |
 | `data/ai_jobs.csv` | A rough split of chatbot prompts by type of job. About a third cannot be classified by simple rules, so use it for proportions only. |
+| `data/summary.json` | The totals for the run: requests, suggestions, distinct needs, patterns. |
 | `data/snapshots/` | Every suggestion kept on a given date, so the next run can flag what is new. |
 | `data/competition_checks.csv` | The 19 needs checked by hand in the first run, with the tools found for each. |
 | `data/serp_checks.csv` | Written by `check_serp.py`: a verdict per query and the sites behind it. |
