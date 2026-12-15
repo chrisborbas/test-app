@@ -5,8 +5,9 @@ AI assistants to solve, so that whatever gets built for the app hub has demand
 before the first line of code.
 
 The first run (14 December 2026) is written up in [FINDINGS.md](FINDINGS.md).
-To browse the results, open `report.html` in a browser: it is one file holding
-the summary and every table, each one searchable, filterable and sortable.
+To browse the results, open `report.html` in a browser. It opens on the ten app
+ideas most worth building, then holds the summary and every table, each one
+searchable, filterable and sortable.
 
 ## The idea
 
@@ -110,6 +111,7 @@ Everything in `research/data/*.csv` is small, aggregated and committed.
 | `data/ai_jobs.csv` | A rough split of chatbot prompts by type of job. About a third cannot be classified by simple rules, so use it for proportions only. |
 | `data/summary.json` | The totals for the run: requests, suggestions, distinct needs, patterns. |
 | `data/snapshots/` | Every suggestion kept on a given date, so the next run can flag what is new. |
+| `data/top10.csv` | The ten app ideas judged most worth building, with what people pay today, the evidence, the rivals and the main risk. Written by hand from the rest; edit it and rebuild the report. |
 | `data/competition_checks.csv` | The 19 needs checked by hand in the first run, with the tools found for each. |
 | `data/serp_checks.csv` | Written by `check_serp.py`: a verdict per query and the sites behind it. |
 

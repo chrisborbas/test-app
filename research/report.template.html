@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Problem mining findings</title>
-<meta name="claude:search" content="A sortable report of what people ask search engines, chatbots and forums, drawn from one research run. Browse question patterns, number templates, ten thousand ranked needs, community threads and chatbot prompt openings in tables you can search, filter and sort, with a summary of who already answers them. A plain research ledger with a row of section tabs, similar to a keyword research dashboard or a findings report.">
+<meta name="claude:search" content="A sortable report of what people ask search engines, chatbots and forums, drawn from one research run. It opens on a ranked list of ten app ideas with what people pay today. Browse question patterns, number templates, ten thousand ranked needs, community threads and chatbot prompt openings in tables you can search, filter and sort, with a summary of who already answers them. A plain research ledger with a row of section tabs, similar to a keyword research dashboard or a findings report.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
 <style>
 :root {
@@ -137,12 +137,22 @@ td.qcol { min-width: 280px; }
 .seg button:last-child { border-right: 0; }
 .seg button[aria-pressed="true"] { background: var(--accent-wash); color: var(--ink); font-weight: 600; }
 .block + .block { margin-top: 40px; }
+.top10 { display: grid; gap: 14px; margin: 0 0 22px; padding: 0; list-style: none; }
+.top10 > li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+.top10 h3 { display: flex; gap: 14px; align-items: baseline; margin: 0 0 4px; font-size: 18px; }
+.top10 .rank { flex: none; min-width: 1.3em; font: 600 26px/1 var(--font-display); color: var(--accent); }
+.top10 .problem { margin: 0 0 14px; padding-left: calc(1.3em * 26 / 18 + 14px); max-width: 78ch; color: var(--ink-2); }
+.top10 dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; margin: 0; padding-top: 14px; border-top: 1px solid var(--line); }
+.top10 dt { font-size: 12px; color: var(--ink-2); }
+.top10 dd { margin: 2px 0 0; }
+.leftout { max-width: 90ch; }
 
 table.plain tr:hover td { background: none; }
 
 footer { padding: 18px 0 48px; color: var(--ink-2); font-size: 13px; }
 
 @media (max-width: 980px) { .overview { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) { .top10 dl { grid-template-columns: minmax(0, 1fr); } .top10 .problem { padding-left: 0; } }
 @media (max-width: 720px) {
   /* Phones: each row becomes a card, and sorting moves from the headings to a Sort by control. */
   .sortfield { display: flex; }
@@ -174,6 +184,7 @@ footer { padding: 18px 0 48px; color: var(--ink-2); font-size: 13px; }
 
 <nav class="views" aria-label="Sections">
   <div class="wrap tabs">
+    <a href="#top-10" data-view="top-10">Top 10</a>
     <a href="#overview" data-view="overview">Overview</a>
     <a href="#competition" data-view="competition">Who already answers <span class="tabcount" data-count="competition_checks.csv">19</span></a>
     <a href="#patterns" data-view="patterns">Question patterns <span class="tabcount" data-count="families.csv">254</span></a>
@@ -186,7 +197,14 @@ footer { padding: 18px 0 48px; color: var(--ink-2); font-size: 13px; }
 
 <main>
 
-<section class="wrap" id="v-overview">
+<section class="wrap" id="v-top-10">
+  <h2>Top 10 apps worth building</h2>
+  <p class="intro">Ten problems from this data that someone already pays to solve. They are ranked on evidence of demand, proof of payment, how hard a first version is, and how easily a chatbot replaces it. Every one has competitors, and none has search volumes yet.</p>
+  <!--TOP10-->
+  <p class="intro leftout"><strong>Left out on purpose.</strong> Tracking and cancelling subscriptions: the largest cluster of searches in the data, but led by Rocket Money and built into banking apps. Credit report disputes: heavy demand, but US law bars charging in advance for credit repair. Eligibility checkers: they earn from adverts only. Reseller trackers: several free apps already.</p>
+</section>
+
+<section class="wrap" id="v-overview" hidden>
   <ul class="kpis">
     <li class="kpi"><span class="label">Distinct needs found</span><span class="value" data-kpi="needs">115,542</span></li>
     <li class="kpi"><span class="label">Question patterns</span><span class="value" data-kpi="patterns">254</span></li>
@@ -224,10 +242,10 @@ footer { padding: 18px 0 48px; color: var(--ink-2); font-size: 13px; }
 
       <h2>Suggested next step</h2>
       <ol>
-        <li>Take one topic where accuracy is checkable. Paid family leave by state fits: one page per state with the current cap, the formula, the date it took effect and a link to the state's notice, with a leave budget calculator on top.</li>
-        <li>Publish it, register the site with Google Search Console, and watch impressions for four weeks.</li>
-        <li>If the pages get impressions, the approach works and the next topic comes from the patterns. If they do not, the lesson cost two weeks.</li>
-        <li>Add a search box and log what people look for either way.</li>
+        <li>Pick from the <a href="#top-10">top 10</a>. The strongest all-round case is the first: quotes, bookings and invoices for solo house cleaners.</li>
+        <li>Start with the free quote calculator people already search for, and charge for sending quotes and invoices.</li>
+        <li>Before building, look up monthly search volume for the main queries in a keyword tool. That is the one number this run could not produce.</li>
+        <li>Add a search box to your own site and log what people look for and do not find.</li>
       </ol>
 
       <h2>Limits</h2>
@@ -364,7 +382,7 @@ footer { padding: 18px 0 48px; color: var(--ink-2); font-size: 13px; }
 (() => {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
-  const VIEWS = ['overview', 'competition', 'patterns', 'templates', 'needs', 'community', 'ai-prompts'];
+  const VIEWS = ['top-10', 'overview', 'competition', 'patterns', 'templates', 'needs', 'community', 'ai-prompts'];
   const nf = new Intl.NumberFormat('en-US');
   const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
 
@@ -824,7 +842,7 @@ footer { padding: 18px 0 48px; color: var(--ink-2); font-size: 13px; }
   let current = null;
   function route() {
     const wanted = decodeURIComponent(location.hash.slice(1));
-    const name = VIEWS.includes(wanted) ? wanted : 'overview';
+    const name = VIEWS.includes(wanted) ? wanted : 'top-10';
     for (const view of VIEWS) document.getElementById('v-' + view).hidden = view !== name;
     document.querySelectorAll('.tabs a').forEach(a => {
       if (a.dataset.view !== name) { a.removeAttribute('aria-current'); return; }

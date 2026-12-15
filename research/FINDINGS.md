@@ -14,6 +14,33 @@ Run on 14 December 2026. Method and scripts are described in [README.md](README.
    evidence shows is accuracy: competing calculators give different answers to
    the same factual question, and most of them are out of date.
 
+## Top 10 apps worth building
+
+Ten problems from this data that someone already pays to solve. They are ranked
+on evidence of demand, proof of payment, how hard a first version is, and how
+easily a chatbot replaces it. Every one has competitors, and none has search
+volumes yet. The evidence, rivals and way in for each are in `data/top10.csv`
+and on the first tab of `report.html`.
+
+| # | App | What people pay today | Main risk |
+| ---: | --- | --- | --- |
+| 1 | Quotes, bookings and invoices for solo house cleaners, then other one-person trades | ZenMaid $19 to $49 a month plus per-user fees; Jobber $39 to $599 a month; Joist $10 to $32 a month | Crowded. Needs a narrower focus and a lower price than the incumbents, plus steady support |
+| 2 | Enquiry capture and follow-up for solo trades: text back missed calls, answer after hours, one list of who to chase | Missed-call text-back $19 to $49 a month; AI receptionists $30 to $300 a month; agencies $297 to $697 a month | The most crowded field on this list. Phone lines, text registration and reliability are real work |
+| 3 | Property tax appeal kit: deadline, form and evidence packet for your county, for a flat fee | Ownwell takes 25 to 35 percent of the first year's savings; AppealDesk charges a flat $49 | Needs comparable-sales data county by county, and demand is seasonal |
+| 4 | Read-aloud app for PDFs, books and web pages without a yearly subscription | Speechify $139 a year or $29 a month; NaturalReader about $100 to $160 a year | Free options from large companies, and people expect a phone app |
+| 5 | Health insurance denial and medical bill appeal builder, paid per appeal | $19 to $20 per appeal at new entrants, $349 to $599 for full packets, lawyers $500 to $2,500 | A chatbot will draft the letter for free, mistakes hurt people, and health documents need careful handling |
+| 6 | Pricing and order book for home bakers | Bakesy $9.99 a month; CakeBoss $149 for the first year; pricing spreadsheets $4 to $30 | A small market at a low price |
+| 7 | Receipts and mileage for the self-employed, ready for tax time | MileIQ $8 to $14 a month; Everlance about $10 a month or $99.99 a year | Established apps, and automatic mileage needs a phone app rather than a web page |
+| 8 | Executor kit: what to do after a death, state by state, with the letters and a running account | Settled $19.99; SwiftProbate $39 to $59; EstateExec $199; Atticus $175 to $499 | Several new entrants, and the rules differ by state |
+| 9 | Name change kit for marriage and divorce: every form filled in from one set of answers | Kits sell for $35 to $219 | Incumbents hold the wedding-site partnerships |
+| 10 | Training manuals and how-to documents for a first hire | Trainual last listed at $249 a month for ten seats and is now quote-only; Connecteam from $29 a month | The thinnest evidence on this list, and a chatbot drafts a procedure document for free |
+
+Left out on purpose: tracking and cancelling subscriptions (the largest cluster
+of searches in the data, 1,108 queries, but led by Rocket Money and built into
+banking apps), credit report disputes (444 queries, but US law bars charging in
+advance for credit repair), eligibility checkers (they earn from adverts only)
+and reseller trackers (several free apps already).
+
 ## What changed since the first version of this file
 
 The first version named three things to build first, on the grounds that a
@@ -260,22 +287,18 @@ but the head start it buys is weeks.
 
 ## What I would do
 
-More desk research will not settle this. A small real test will.
-
-1. Take one topic where accuracy is checkable. My pick is paid family leave,
-   because the errors on competing sites are verified and each state publishes
-   its figures. One page per state with the current cap, the formula, the
-   effective date and the link to the state's notice, and a leave budget
-   calculator on top.
-2. Put it on the hub, register the site with Google Search Console, and watch
-   impressions for four weeks.
-3. If the pages get impressions, the approach works and the next topic comes
-   from `data/families.csv`. If they do not, the lesson cost two weeks.
-4. Add the search box and its log either way.
-
-What this plan does not know: how many people search these queries each
-month, and whether being accurate is rewarded quickly enough to matter. The
-test answers both.
+1. Build the first item on the list. Start with the free quote calculator that
+   house cleaners already search for, then charge monthly for sending quotes,
+   taking bookings and invoicing, priced under the $19 a month the best-known
+   cleaning specialist starts at. The second item, catching missed enquiries,
+   is the next feature for the same customer.
+2. Before building, look up monthly search volume for its main queries in a
+   keyword tool. That is the one number this run could not produce.
+3. If a one-time payment suits better than a subscription, the property tax
+   kit is the quicker test: a flat fee against a rival that takes a quarter to
+   a third of the saving.
+4. Add a search box to your own site and log what people look for and do not
+   find. Nobody else has that data.
 
 ## Limits of this run
 

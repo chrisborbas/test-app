@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Problem mining findings</title>
-<meta name="claude:search" content="A sortable report of what people ask search engines, chatbots and forums, drawn from one research run. Browse question patterns, number templates, ten thousand ranked needs, community threads and chatbot prompt openings in tables you can search, filter and sort, with a summary of who already answers them. A plain research ledger with a row of section tabs, similar to a keyword research dashboard or a findings report.">
+<meta name="claude:search" content="A sortable report of what people ask search engines, chatbots and forums, drawn from one research run. It opens on a ranked list of ten app ideas with what people pay today. Browse question patterns, number templates, ten thousand ranked needs, community threads and chatbot prompt openings in tables you can search, filter and sort, with a summary of who already answers them. A plain research ledger with a row of section tabs, similar to a keyword research dashboard or a findings report.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
 <style>
 :root {
@@ -137,12 +137,22 @@ td.qcol { min-width: 280px; }
 .seg button:last-child { border-right: 0; }
 .seg button[aria-pressed="true"] { background: var(--accent-wash); color: var(--ink); font-weight: 600; }
 .block + .block { margin-top: 40px; }
+.top10 { display: grid; gap: 14px; margin: 0 0 22px; padding: 0; list-style: none; }
+.top10 > li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+.top10 h3 { display: flex; gap: 14px; align-items: baseline; margin: 0 0 4px; font-size: 18px; }
+.top10 .rank { flex: none; min-width: 1.3em; font: 600 26px/1 var(--font-display); color: var(--accent); }
+.top10 .problem { margin: 0 0 14px; padding-left: calc(1.3em * 26 / 18 + 14px); max-width: 78ch; color: var(--ink-2); }
+.top10 dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; margin: 0; padding-top: 14px; border-top: 1px solid var(--line); }
+.top10 dt { font-size: 12px; color: var(--ink-2); }
+.top10 dd { margin: 2px 0 0; }
+.leftout { max-width: 90ch; }
 
 table.plain tr:hover td { background: none; }
 
 footer { padding: 18px 0 48px; color: var(--ink-2); font-size: 13px; }
 
 @media (max-width: 980px) { .overview { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) { .top10 dl { grid-template-columns: minmax(0, 1fr); } .top10 .problem { padding-left: 0; } }
 @media (max-width: 720px) {
   /* Phones: each row becomes a card, and sorting moves from the headings to a Sort by control. */
   .sortfield { display: flex; }
@@ -174,6 +184,7 @@ footer { padding: 18px 0 48px; color: var(--ink-2); font-size: 13px; }
 
 <nav class="views" aria-label="Sections">
   <div class="wrap tabs">
+    <a href="#top-10" data-view="top-10">Top 10</a>
     <a href="#overview" data-view="overview">Overview</a>
     <a href="#competition" data-view="competition">Who already answers <span class="tabcount" data-count="competition_checks.csv">19</span></a>
     <a href="#patterns" data-view="patterns">Question patterns <span class="tabcount" data-count="families.csv">254</span></a>
@@ -186,7 +197,14 @@ footer { padding: 18px 0 48px; color: var(--ink-2); font-size: 13px; }
 
 <main>
 
-<section class="wrap" id="v-overview">
+<section class="wrap" id="v-top-10">
+  <h2>Top 10 apps worth building</h2>
+  <p class="intro">Ten problems from this data that someone already pays to solve. They are ranked on evidence of demand, proof of payment, how hard a first version is, and how easily a chatbot replaces it. Every one has competitors, and none has search volumes yet.</p>
+  <ol class="top10"><li><h3><span class="rank">1</span><span>Quotes, bookings and invoices for solo house cleaners, then other one-person trades</span></h3><p class="problem">Pricing a job, sending a quote, booking it and getting paid, done today with texts and paper</p><dl><div><dt>Who pays</dt><dd>The business owner, every month</dd></div><div><dt>What people pay today</dt><dd>ZenMaid $19 to $49 a month plus per-user fees; Jobber $39 to $599 a month; Joist $10 to $32 a month</dd></div><div><dt>Search evidence</dt><dd>768 what-should-I-charge searches (80 offered by all three engines); 610 searches for quote, invoice and contract templates (48 on all three); house cleaning is the only trade that recurs across seven tool patterns</dd></div><div><dt>Community evidence</dt><dd>55 business-owner posts with 320 comments on quotes, invoices, pricing jobs and late payment</dd></div><div><dt>Main rivals</dt><dd>ZenMaid, Jobber, Housecall Pro, Joist, BookingKoala</dd></div><div><dt>Way in</dt><dd>A free quote calculator for the exact search (how much should I charge for cleaning a house), then charge for sending quotes, bookings and invoices</dd></div><div><dt>Main risk</dt><dd>Crowded. Needs a narrower focus and a lower price than the incumbents, plus steady support</dd></div></dl></li><li><h3><span class="rank">2</span><span>Enquiry capture and follow-up for solo trades: text back missed calls, answer after hours, one list of who to chase</span></h3><p class="problem">Losing customers because nobody answers the phone on a job, and enquiries scattered across texts, email and social messages</p><dl><div><dt>Who pays</dt><dd>The business owner, every month</dd></div><div><dt>What people pay today</dt><dd>Missed-call text-back $19 to $49 a month; AI receptionists $30 to $300 a month; agencies $297 to $697 a month</dd></div><div><dt>Search evidence</dt><dd>594 searches about leads, follow-up and CRM for a named business type (69 on all three engines)</dd></div><div><dt>Community evidence</dt><dd>32 business-owner posts with 652 comments, the most discussed problem in the data</dd></div><div><dt>Main rivals</dt><dd>Jobber add-on, Goodcall, GoHighLevel, Podium and dozens of small vendors aimed at contractors</dd></div><div><dt>Way in</dt><dd>Add it to app 1 as the second feature, for the same customer</dd></div><div><dt>Main risk</dt><dd>The most crowded field on this list. Phone lines, text registration and reliability are real work</dd></div></dl></li><li><h3><span class="rank">3</span><span>Property tax appeal kit: deadline, form and evidence packet for your county, for a flat fee</span></h3><p class="problem">Homeowners who think their assessment is too high and do not know how to appeal it</p><dl><div><dt>Who pays</dt><dd>The homeowner, once per appeal</dd></div><div><dt>What people pay today</dt><dd>Ownwell takes 25 to 35 percent of the first year&#x27;s savings; AppealDesk charges a flat $49</dd></div><div><dt>Search evidence</dt><dd>134 searches on disputing or appealing property tax (37 on two or more engines, 6 on all three), many naming a county or state</dd></div><div><dt>Community evidence</dt><dd>None in the communities mined</dd></div><div><dt>Main rivals</dt><dd>Ownwell, AppealDesk, local tax consultants</dd></div><div><dt>Way in</dt><dd>One page per county with its deadline and form, a flat fee far below a percentage of savings</dd></div><div><dt>Main risk</dt><dd>Needs comparable-sales data county by county, and demand is seasonal</dd></div></dl></li><li><h3><span class="rank">4</span><span>Read-aloud app for PDFs, books and web pages without a yearly subscription</span></h3><p class="problem">People want documents read to them and the best-known app costs $139 a year</p><dl><div><dt>Who pays</dt><dd>The reader, once or a few dollars a month</dd></div><div><dt>What people pay today</dt><dd>Speechify $139 a year or $29 a month; NaturalReader about $100 to $160 a year</dd></div><div><dt>Search evidence</dt><dd>140 searches (15 on all three engines), including free alternative to speechify and is there an app that reads PDFs to you</dd></div><div><dt>Community evidence</dt><dd>None in the communities mined</dd></div><div><dt>Main rivals</dt><dd>Speechify, NaturalReader, ElevenReader (free), the read-aloud built into browsers</dd></div><div><dt>Way in</dt><dd>A one-time price, with the voice running on the reader&#x27;s own device so it costs almost nothing to serve</dd></div><div><dt>Main risk</dt><dd>Free options from large companies, and people expect a phone app</dd></div></dl></li><li><h3><span class="rank">5</span><span>Health insurance denial and medical bill appeal builder, paid per appeal</span></h3><p class="problem">A claim or a prescription is denied, or a hospital bill looks wrong, and the patient has to write an appeal</p><dl><div><dt>Who pays</dt><dd>The patient, once per appeal</dd></div><div><dt>What people pay today</dt><dd>$19 to $20 per appeal at new entrants, $349 to $599 for full packets, lawyers $500 to $2,500</dd></div><div><dt>Search evidence</dt><dd>85 searches on insurance denials and medical bills (11 on all three engines); 219 counting Medicare, Medicaid and disability denials</dd></div><div><dt>Community evidence</dt><dd>None in the communities mined</dd></div><div><dt>Main rivals</dt><dd>Muni, ClaimCompass, Counterforce Health, Cura Wellplan, Triage Health (a free nonprofit tool)</dd></div><div><dt>Way in</dt><dd>A page per insurer and per drug (a Zepbound denial, a UnitedHealthcare denial), pay when the letter is ready</dd></div><div><dt>Main risk</dt><dd>A chatbot will draft the letter for free, mistakes hurt people, and health documents need careful handling</dd></div></dl></li><li><h3><span class="rank">6</span><span>Pricing and order book for home bakers</span></h3><p class="problem">Working out what to charge for an order, then keeping track of custom orders, deposits and pickup dates</p><dl><div><dt>Who pays</dt><dd>The baker, every month</dd></div><div><dt>What people pay today</dt><dd>Bakesy $9.99 a month; CakeBoss $149 for the first year; pricing spreadsheets $4 to $30</dd></div><div><dt>Search evidence</dt><dd>147 searches on pricing and orders for baked goods (4 on all three engines); the cake pop and chocolate strawberry questions each repeat with 11 to 13 different quantities</dd></div><div><dt>Community evidence</dt><dd>3 posts with 42 comments</dd></div><div><dt>Main rivals</dt><dd>Bakesy, Knead, CakeBoss, BakeProfit</dd></div><div><dt>Way in</dt><dd>The pricing calculators people already search for, then orders and invoices on top</dd></div><div><dt>Main risk</dt><dd>A small market at a low price</dd></div></dl></li><li><h3><span class="rank">7</span><span>Receipts and mileage for the self-employed, ready for tax time</span></h3><p class="problem">Losing receipts and guessing mileage, then paying more tax than necessary</p><dl><div><dt>Who pays</dt><dd>The self-employed person, monthly or yearly</dd></div><div><dt>What people pay today</dt><dd>MileIQ $8 to $14 a month; Everlance about $10 a month or $99.99 a year</dd></div><div><dt>Search evidence</dt><dd>259 searches (54 on two or more engines, 13 on all three)</dd></div><div><dt>Community evidence</dt><dd>15 business-owner posts with 123 comments</dd></div><div><dt>Main rivals</dt><dd>MileIQ, Everlance, Stride (free), QuickBooks</dd></div><div><dt>Way in</dt><dd>Receipts sent by text or email and sorted by job, with one export for the accountant</dd></div><div><dt>Main risk</dt><dd>Established apps, and automatic mileage needs a phone app rather than a web page</dd></div></dl></li><li><h3><span class="rank">8</span><span>Executor kit: what to do after a death, state by state, with the letters and a running account</span></h3><p class="problem">Someone becomes an executor with no idea what to do first or what the court expects</p><dl><div><dt>Who pays</dt><dd>The executor, once per estate (often repaid by the estate)</dd></div><div><dt>What people pay today</dt><dd>Settled $19.99; SwiftProbate $39 to $59; EstateExec $199; Atticus $175 to $499</dd></div><div><dt>Search evidence</dt><dd>160 searches (45 on two or more engines, 6 on all three)</dd></div><div><dt>Community evidence</dt><dd>None in the communities mined</dd></div><div><dt>Main rivals</dt><dd>EstateExec, Atticus, Settled, SwiftProbate</dd></div><div><dt>Way in</dt><dd>A state-specific checklist with ready letters to banks and agencies</dd></div><div><dt>Main risk</dt><dd>Several new entrants, and the rules differ by state</dd></div></dl></li><li><h3><span class="rank">9</span><span>Name change kit for marriage and divorce: every form filled in from one set of answers</span></h3><p class="problem">Changing a name means separate forms for Social Security, the passport, the driving licence and every account</p><dl><div><dt>Who pays</dt><dd>The person changing their name, once</dd></div><div><dt>What people pay today</dt><dd>Kits sell for $35 to $219</dd></div><div><dt>Search evidence</dt><dd>69 searches (10 on two or more engines, 3 on all three); the seed patterns barely covered this topic</dd></div><div><dt>Community evidence</dt><dd>None in the communities mined</dd></div><div><dt>Main rivals</dt><dd>NewlyNamed, HitchSwitch, Courtly, Easy Name Change</dd></div><div><dt>Way in</dt><dd>A lower price, and divorce name changes, which the wedding-focused kits serve less</dd></div><div><dt>Main risk</dt><dd>Incumbents hold the wedding-site partnerships</dd></div></dl></li><li><h3><span class="rank">10</span><span>Training manuals and how-to documents for a first hire</span></h3><p class="problem">A small business hires its first employee and has nothing written down</p><dl><div><dt>Who pays</dt><dd>The business owner, every month</dd></div><div><dt>What people pay today</dt><dd>Trainual last listed at $249 a month for ten seats and is now quote-only; Connecteam from $29 a month</dd></div><div><dt>Search evidence</dt><dd>35 searches (3 on all three engines)</dd></div><div><dt>Community evidence</dt><dd>5 business-owner posts with 91 comments, including one titled Trainual wants $249/mo and I just hired my first employee</dd></div><div><dt>Main rivals</dt><dd>Trainual, Connecteam, TalentLMS, Notion</dd></div><div><dt>Way in</dt><dd>A flat low price for teams under ten</dd></div><div><dt>Main risk</dt><dd>The thinnest evidence on this list, and a chatbot drafts a procedure document for free</dd></div></dl></li></ol>
+  <p class="intro leftout"><strong>Left out on purpose.</strong> Tracking and cancelling subscriptions: the largest cluster of searches in the data, but led by Rocket Money and built into banking apps. Credit report disputes: heavy demand, but US law bars charging in advance for credit repair. Eligibility checkers: they earn from adverts only. Reseller trackers: several free apps already.</p>
+</section>
+
+<section class="wrap" id="v-overview" hidden>
   <ul class="kpis">
     <li class="kpi"><span class="label">Distinct needs found</span><span class="value" data-kpi="needs">115,542</span></li>
     <li class="kpi"><span class="label">Question patterns</span><span class="value" data-kpi="patterns">254</span></li>
@@ -224,10 +242,10 @@ footer { padding: 18px 0 48px; color: var(--ink-2); font-size: 13px; }
 
       <h2>Suggested next step</h2>
       <ol>
-        <li>Take one topic where accuracy is checkable. Paid family leave by state fits: one page per state with the current cap, the formula, the date it took effect and a link to the state's notice, with a leave budget calculator on top.</li>
-        <li>Publish it, register the site with Google Search Console, and watch impressions for four weeks.</li>
-        <li>If the pages get impressions, the approach works and the next topic comes from the patterns. If they do not, the lesson cost two weeks.</li>
-        <li>Add a search box and log what people look for either way.</li>
+        <li>Pick from the <a href="#top-10">top 10</a>. The strongest all-round case is the first: quotes, bookings and invoices for solo house cleaners.</li>
+        <li>Start with the free quote calculator people already search for, and charge for sending quotes and invoices.</li>
+        <li>Before building, look up monthly search volume for the main queries in a keyword tool. That is the one number this run could not produce.</li>
+        <li>Add a search box to your own site and log what people look for and do not find.</li>
       </ol>
 
       <h2>Limits</h2>
@@ -364,7 +382,7 @@ footer { padding: 18px 0 48px; color: var(--ink-2); font-size: 13px; }
 (() => {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
-  const VIEWS = ['overview', 'competition', 'patterns', 'templates', 'needs', 'community', 'ai-prompts'];
+  const VIEWS = ['top-10', 'overview', 'competition', 'patterns', 'templates', 'needs', 'community', 'ai-prompts'];
   const nf = new Intl.NumberFormat('en-US');
   const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
 
@@ -824,7 +842,7 @@ footer { padding: 18px 0 48px; color: var(--ink-2); font-size: 13px; }
   let current = null;
   function route() {
     const wanted = decodeURIComponent(location.hash.slice(1));
-    const name = VIEWS.includes(wanted) ? wanted : 'overview';
+    const name = VIEWS.includes(wanted) ? wanted : 'top-10';
     for (const view of VIEWS) document.getElementById('v-' + view).hidden = view !== name;
     document.querySelectorAll('.tabs a').forEach(a => {
       if (a.dataset.view !== name) { a.removeAttribute('aria-current'); return; }
